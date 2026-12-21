@@ -145,6 +145,16 @@ addEventListener('resize', fly);
 document.fonts && document.fonts.ready.then(fly);
 fly(); navState();
 addEventListener('scroll', navState, { passive: true });
+/* option rows that run off a phone screen fade at the edge, until you reach the end */
+(function segFade() {
+  let q = 0;
+  const check = () => { q = 0; document.querySelectorAll('.seg').forEach(s => { const over = s.scrollWidth > s.clientWidth + 2; s.classList.toggle('scrolls', over); s.classList.toggle('at-end', over && s.scrollLeft + s.clientWidth >= s.scrollWidth - 4); }); };
+  const later = () => { if (!q) q = requestAnimationFrame(check); };
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  addEventListener('resize', later);
+  document.addEventListener('scroll', (e) => { if (e.target.classList && e.target.classList.contains('seg')) later(); }, true);
+  later();
+})();
 function setMenu(o) {
   document.body.classList.toggle('menu-open', o);
   const b = $('#menuBtn'); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');

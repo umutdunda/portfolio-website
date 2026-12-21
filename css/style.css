@@ -1627,3 +1627,141 @@ a.film .film-play{background:var(--noise),var(--amber)}
 .ex-cmp{max-height:60svh;max-width:calc(60svh * .75)}
 .bd-view{width:min(100%,calc((100svh - 330px) * 1.246));justify-self:center}
 @media (max-width:900px){ .bd-view{width:100%} }
+/* =========================================================================
+   Phone: every interactive section fits on one screen
+   ========================================================================= */
+@media (max-width:900px){
+  .pl-cycle{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  /* option pills stay on one line and scroll sideways */
+  .seg{display:flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+  .seg::-webkit-scrollbar{display:none}
+  .seg button{flex:none;min-height:40px;padding:0 14px;white-space:nowrap}
+  .seg.scrolls{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+  .seg.scrolls.at-end{-webkit-mask-image:none;mask-image:none}
+  .ch-play{padding:14px}
+  .ch-play .seg{margin:0 0 12px}
+
+  /* atm-ospher: scene, then the three levels, then button and phone side by side */
+  .pl-atm{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"scene scene" "tabs tabs" "btn phone" "txt phone";gap:10px 12px;align-items:start}
+  .atm-scene{grid-area:scene}
+  .atm-side{display:contents}
+  .atm-tabs{grid-area:tabs;width:100%;margin:0!important}
+  .atm-tabs button{flex:1 1 0;min-width:0;padding:5px 4px;justify-items:center;text-align:center}
+  .atm-btn{grid-area:btn;width:84px;height:84px;margin:8px 8px 0}
+  .atm-txt{grid-area:txt;font-size:14px;line-height:1.45;min-height:8.8em}
+  .atm-txt b{font-size:15px}
+  .atm-phone{grid-area:phone;align-self:center}
+
+  /* Cat-society: ring and words side by side, the website on a full-width laptop below */
+  .pl-cycle{grid-template-columns:150px minmax(0,1fr);gap:14px 16px;align-items:center}
+  .pl-cycle .cyc{grid-column:1;width:150px;margin:22px auto}
+  .pl-cycle .cyc li{transform:rotate(var(--a)) translateY(-75px) rotate(calc(-1 * var(--a)))}
+  .pl-cycle .cyc button{width:40px;height:40px;margin:-20px;font-size:15px}
+  .pl-cycle .cyc-mid{grid-column:2;gap:4px}
+  .pl-cycle .cyc-mid b{font-size:19px}
+  .pl-cycle .cyc-mid span{font-size:14px;line-height:1.4}
+  .pl-cycle .cyc-next{min-height:40px;padding:0 14px;font-size:13px}
+  .pl-cycle .cyc-pic.laptop{grid-column:1/-1;grid-row:auto;width:92%;padding-top:0}
+
+  /* Cat-society builder: smaller sheet, kit on one compact row */
+  .bd-view{width:min(100%,calc((100svh - 420px) * 1.246))}
+  .bd-side{gap:8px}
+  .bd-side>small{display:none}
+  .bd-parts li{padding:6px 4px}
+  .bd-txt{font-size:14px;line-height:1.45}
+
+  /* Radicula water: six plants in three columns */
+  .nd-ctl{gap:8px 16px}
+  .nd-plants{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .nd-plants li{padding:10px 6px;gap:4px}
+  .nd-plants b{font-size:13px}
+  .nd-l{display:none}
+  .nd-plants em{font-size:11px;padding:3px 4px}
+  .nd-drops i{width:9px;height:12px}
+  .nd-read{font-size:14px;min-height:0}
+
+  /* Root Rebirth experiments and exhibition */
+  .rl-card{gap:10px}
+  .rl-card figure{max-height:26svh;aspect-ratio:16/9}
+  .rl-card h4{font-size:20px;margin:4px 0}
+  .rl-card dd{font-size:14px;line-height:1.4}
+  .rl-card dt{margin-top:6px}
+  .rl-next{margin-top:10px}
+  .ex-body{gap:12px}
+  .ex-cmp{max-height:44svh;max-width:calc(44svh * .75)}
+  .ex-txt h4{font-size:21px;margin:4px 0 6px}
+  .ex-txt p{font-size:14.5px;line-height:1.45}
+
+  /* Legu-blocks */
+  .tk-card{gap:10px}
+  .tk-q{font-size:18px}
+  .tk-x,.tk-ok{padding:12px 14px}
+  .tk-row{gap:6px}
+  .tk-row p{font-size:14.5px;line-height:1.45;margin-top:4px}
+  .tk-row>i{font-size:18px}
+  .rec-body{gap:12px}
+  .rec-pic{aspect-ratio:16/9;max-height:24svh}
+  .rec-bars{gap:6px;margin-bottom:10px}
+  .rec-bars li{grid-template-columns:82px minmax(0,1fr) 98px;gap:8px;font-size:13px}
+  .rec-bars b{font-size:12px;line-height:1.25}
+  .rec-txt{font-size:14px}
+
+  /* Flow Kitchen: market chart, numbers under it */
+  .chart{height:auto;padding:20px 10px 10px 40px}
+  .chart .cols{height:200px;margin-bottom:30px}
+  .chart .grid{left:40px;right:10px;bottom:auto;height:200px}
+  .chart .grid span{left:-36px;font-size:11px}
+  .chart .key{position:static;margin:0;justify-content:center}
+  .col small{font-size:11px}
+  .facts3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+  .facts3>div{padding:12px 10px;gap:4px}
+  .facts3 b{font-size:24px}
+  .facts3 span{font-size:12px;line-height:1.35}
+  .bars{gap:2px;padding:12px}
+  .bar{min-height:28px}
+  /* rates and people: swipe through them instead of a long column */
+  .rates{grid-template-columns:none;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .rates::-webkit-scrollbar,.people::-webkit-scrollbar,.feat-list::-webkit-scrollbar,.appx-tabs::-webkit-scrollbar{display:none}
+  .rates .rate{scroll-snap-align:start}
+  .people{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:10px;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .person{scroll-snap-align:start}
+  .person:hover{transform:none}
+  .swipe-hint{display:block;margin:8px 0 0;font:500 12px var(--display);color:var(--mute)}
+  /* the unit: features as a row of chips, picture sized to the screen */
+  .feat-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:14px calc(var(--pad) * -1) 0;padding:0 var(--pad)}
+  .feat-list button{flex:none;min-height:42px;padding:0 14px;font-size:14px;border-radius:99px}
+  .feat-list button span{display:none}
+  .stage{width:min(100%,calc(42svh * .623))}
+  .airbox{max-width:min(100%,calc((100svh - 330px) * .7))}
+  .explode{max-width:min(100%,calc(46svh * .675));margin-inline:auto}
+  .parts li{padding:7px 0;font-size:14px}
+  /* the app: tabs in one row, the phone right under them, words after */
+  .appx{gap:14px}
+  .appx-t{display:contents}
+  .appx-tabs{order:3;display:flex;gap:6px;margin:0;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
+  .appx-tabs button{flex:none;min-height:42px;padding:0 14px;gap:8px;font-size:14px;border-radius:99px}
+  .appx-tabs button:hover{transform:none}
+  .device{order:4;width:min(78vw,calc((100svh - 170px) * .466));border-radius:40px;padding:9px}
+  .dv-screen{border-radius:32px}
+  .appx-read{order:5;margin:0;min-height:0}
+}
+@media (min-width:641px){.swipe-hint{display:none}}@media (max-width:640px){
+  .rl-card figure{max-height:20svh}
+  .rl-card dd,.rl-card dd.rl-out{font-size:14px;line-height:1.38}
+  .rl-card dl{gap:2px}
+  .rl-next{margin-top:8px;min-height:40px}
+}@media (max-width:640px){
+  .parts{columns:2;column-gap:16px}
+  .parts li{font-size:13px;gap:6px}
+}
+@media (max-width:360px){
+  .pl-cycle{grid-template-columns:124px minmax(0,1fr);gap:12px}
+  .pl-cycle .cyc{width:124px}
+  .pl-cycle .cyc li{transform:rotate(var(--a)) translateY(-62px) rotate(calc(-1 * var(--a)))}
+  .pl-cycle .cyc button{width:34px;height:34px;margin:-17px;font-size:13px}
+  .pl-cycle .cyc-mid b{font-size:17px}
+  .pl-atm{grid-template-columns:minmax(0,1fr) 80px}
+  .facts3 b{font-size:20px}
+}
