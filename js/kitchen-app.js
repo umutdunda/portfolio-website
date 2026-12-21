@@ -58,7 +58,7 @@
   /* ---------- screens ---------- */
   const free = () => S.appl.filter(a => a.s === 'free').length;
   const home = () => `
-    <h4 class="a-h">Your Flow Kitchen</h4><p class="a-sub">Shared cooking workspace for service apartments</p>
+    <h4 class="a-h" role="heading" aria-level="3">Your Flow Kitchen</h4><p class="a-sub">Shared cooking workspace for service apartments</p>
     <div class="a-stats"><div><small>This week</small><b>Cooked together ${S.sess.length + 1} times</b></div><div><small>Average wait</small><b>12 minutes</b></div></div>
     <h5 class="a-h5">Next session</h5>
     <button class="a-dark" data-go="sess"><b>${esc(S.sess[0].t)}</b><span>${esc(S.sess[0].w)}</span><em>${S.sess[0].p.length} people attending</em><i>View details ${ico('arrow')}</i></button>
@@ -68,25 +68,25 @@
     <h5 class="a-h5">Quick access</h5>
     <div class="a-quick"><button data-go="sess">Schedule ${ico('arrow')}</button><button data-go="store">Inventory ${ico('arrow')}</button><button data-go="store">Refill list ${ico('arrow')}</button></div>`;
   const appl = () => `
-    <h4 class="a-h">Appliances</h4><p class="a-sub">Braun appliances on the shared unit</p>
+    <h4 class="a-h" role="heading" aria-level="3">Appliances</h4><p class="a-sub">Braun appliances on the shared unit</p>
     ${S.appl.map((a, i) => `<button class="a-card c-${STATE[a.s][1]}${a.u === 'You' ? ' mine' : ''}" data-ap="${i}" ${a.s === 'use' || (a.s === 'res' && a.u !== 'You') ? 'aria-disabled="true"' : ''}>
       <span class="a-ic">${ico(a.i)}</span><span class="a-nm"><b>${a.n}</b><em>${STATE[a.s][0]}${a.u === 'You' ? ' by you' : ''}</em></span>
       ${a.u ? `<span class="a-who"><small>${a.s === 'use' ? 'Used by' : 'Booked by'}</small><b>${a.u}</b><small>until</small><b>${a.t}</b></span>` : `<span class="a-act">Reserve</span>`}</button>`).join('')}
     <div class="a-key"><small>Status</small><span class="k-g">Available</span><span class="k-o">In use</span><span class="k-k">Reserved</span></div>`;
   const sess = () => `
-    <h4 class="a-h">Sessions</h4><p class="a-sub">January 2026</p>
+    <h4 class="a-h" role="heading" aria-level="3">Sessions</h4><p class="a-sub">January 2026</p>
     <div class="a-week">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => `<button data-day="${12 + i}" aria-pressed="${12 + i === S.day}"><small>${d}</small><b>${12 + i}</b></button>`).join('')}</div>
     <button class="a-cta" data-create>${ico('plus')} Create session</button>
     <h5 class="a-h5">Upcoming</h5>
     ${S.sess.map((s, i) => `<article class="a-sess${i === S.fresh ? ' fresh' : ''}"><b>${esc(s.t)}</b><span>${esc(s.w)}</span><em>${esc(s.m)}</em><small>Attendees (${s.p.length})</small><div>${s.p.map(p => `<i>${p}</i>`).join('')}</div></article>`).join('')}`;
   const store = () => `
-    <h4 class="a-h">Storage</h4><p class="a-sub">Shared food on the unit</p>
+    <h4 class="a-h" role="heading" aria-level="3">Storage</h4><p class="a-sub">Shared food on the unit</p>
     ${S.store.map(([g, items], gi) => `<h5 class="a-h5">${g}</h5>${items.map(([n, v], ii) => { const [l, c] = level(v), k = gi + '-' + ii, asked = S.asked.has(k);
       return `<button class="a-item l-${c}${asked ? ' asked' : ''}" data-it="${k}" ${c === 'g' ? 'aria-disabled="true"' : ''}><span><b>${n}</b><small>${asked ? 'Refill asked' : l}</small></span><i style="--v:${v}"></i></button>`; }).join('')}`).join('')}
     <button class="a-cta" data-refill>Refill list · ${S.store.flatMap(x => x[1]).filter(x => x[1] < .25).length} low</button>`;
   const create = () => `
     <button class="a-back" data-back>${ico('back')} Sessions</button>
-    <h4 class="a-h">Create session</h4>
+    <h4 class="a-h" role="heading" aria-level="3">Create session</h4>
     <label class="a-f"><small>Session title</small><input id="aTitle" maxlength="28" placeholder="e.g. Sunday dinner, Weekend brunch"></label>
     <label class="a-f"><small>Meal or menu</small><input id="aMeal" maxlength="32" placeholder="e.g. Italian pasta night"></label>
     <div class="a-f"><small>Day</small><div class="a-week sm">${[12, 13, 14, 15, 16, 17, 18].map(d => `<button data-day="${d}" aria-pressed="${d === S.day}"><b>${d}</b></button>`).join('')}</div></div>

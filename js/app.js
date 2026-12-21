@@ -294,7 +294,7 @@ inits.about = () => {
   $('#edu').innerHTML = EDU.map(row).join('');
   $('#exp').innerHTML = EXP.map(row).join('');
   $('#ach').innerHTML = ACH.map(row).join('');
-  $('#kit').innerHTML = KIT.map(([g, items]) => `<div class="kit-group"><h4>${g}</h4><div class="kit">${items.map(i => `<span>${i}</span>`).join('')}</div></div>`).join('');
+  $('#kit').innerHTML = KIT.map(([g, items]) => `<div class="kit-group"><h4 role="heading" aria-level="3">${g}</h4><div class="kit">${items.map(i => `<span>${i}</span>`).join('')}</div></div>`).join('');
   const dev = $('#develop');
   dev.addEventListener('click', () => develop(dev));
   dev.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); develop(dev); } });
@@ -466,4 +466,11 @@ route();
     dlg.querySelectorAll('.fd-speed button').forEach(x => x.setAttribute('aria-pressed', x.dataset.s === '1'));
     dlg.showModal(); v.play().catch(() => {});
   }, true);
+})();
+
+/* phones have no hover: the contact asterisk turns once, with its afterimage, each time it comes into view */
+(() => {
+  if (!matchMedia('(hover:none)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const tio = new IntersectionObserver((es) => es.forEach(e => e.target.classList.toggle('turn', e.isIntersecting)), { threshold: 1 });
+  document.querySelectorAll('.foot-row .say').forEach(a => tio.observe(a));
 })();
