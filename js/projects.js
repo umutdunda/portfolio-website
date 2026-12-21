@@ -665,7 +665,7 @@ const PLAYS = {
   // go to any piece of work: a case opens in place, a page closes the case first
   window.goWork = (k) => {
     const w = WORK.find(x => x.k === k); if (!w) return;
-    if (CASES[k]) { if (!box.hidden && box.dataset.k === k) return; openCase(k); return; }
+    if (CASES[k]) { if (!box.hidden && box.dataset.k === k) return; window.softCut(() => openCase(k)); return; }
     if (!box.hidden) close();
     location.hash = w.href;
   };
@@ -695,7 +695,7 @@ const PLAYS = {
   addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!zoom.hidden) closeZoom(); else close(); });
   moreWork(document.querySelector('.view .more[data-more]'));
   // any other link on the page that names a case opens it in place
-  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-case]:not(.frame)'); if (a && CASES[a.dataset.case]) { e.preventDefault(); openCase(a.dataset.case); } });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[data-case]:not(.frame)'); if (a && CASES[a.dataset.case]) { e.preventDefault(); window.softCut(() => openCase(a.dataset.case)); } });
   const fromHash = () => { const m = location.hash.match(/^#case-(\w+)/); if (m && CASES[m[1]]) openCase(m[1]); };
   addEventListener('load', () => setTimeout(fromHash, 300));
 })();

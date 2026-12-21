@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Umut Dündar — Material and design specialist</title>
 <meta name="description" content="Portfolio of Umut Dündar, a hands-on material and design specialist at B&amp;Y srl: material tinkering, biomaterials, additive manufacturing and products such as the Flow Kitchen for Braun.">
-<meta name="claude:search" content="Interactive portfolio of a hands-on material and product designer on a dark ground with soft vintage light leaks behind the content and red accents. The cover is seen through an old swirling lens that the visitor focuses. A glass top bar links Work, About and Contact and folds into the logo on scroll. The cursor is a glass bead that changes with what it is over (a loupe on pictures, a raking light on samples) and falls off when shaken. Picked photos open as instant photos that develop. A separate contact page. Projects open as case sheets with research, a how-might-we question, features and one hands-on toy each; a geopolymer lab, the Flow Kitchen case for Braun and a wall of renders.">
+<meta name="claude:search" content="Interactive portfolio of a hands-on material and product designer on a dark ground with soft vintage light leaks behind the content, warm cream controls and a red asterisk. The cover is seen through an old swirling lens that the visitor focuses. A glass top bar links Work, About and Contact and folds into the logo on scroll; on a phone the logo is the menu. The cursor is a glass bead that changes with what it is over (a loupe on pictures, a raking light on samples) and falls off when shaken. Picked photos open as instant photos that develop. A separate contact page. Projects open as case sheets with research, a how-might-we question, features and one hands-on toy each; a geopolymer lab, the Flow Kitchen case for Braun and a wall of renders.">
 <meta name="theme-color" content="#070606">
 <meta name="author" content="Umut Dündar">
 <!-- share preview: when the site has its GitHub address, make these two URLs absolute -->
@@ -24,8 +24,8 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261221d">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261221e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,32 +35,28 @@
 </svg>
 
 <header class="nav">
-  <a class="brand glassy" href="#home" aria-label="Umut Dündar, home"><span class="mk-b"><svg class="mk"><use href="#mark"/></svg></span><span class="nm">umut<br>dündar</span></a>
+  <a class="brand glassy" href="#home" aria-label="Umut Dündar, home"><span class="mk-b"><svg class="mk"><use href="#mark"/></svg></span><span class="nm">umut<br>dündar</span><i class="bm" aria-hidden="true"></i></a>
   <nav class="links glassy" id="links" aria-label="Main">
+    <a class="only-phone" href="#home">Home</a>
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <p class="menu-foot"><a class="mf-mail" href="mailto:umutdundar19@hotmail.com">umutdundar19@hotmail.com</a><span>Material &amp; design specialist · B&amp;Y srl · Italy</span></p>
   </nav>
-  <button class="menu-btn glassy" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="links">
-    <svg class="mb-open" viewBox="0 0 26 26" fill="none" stroke="#f1ebe3" stroke-width="1.6"><polygon points="13,2 22.5,7.5 22.5,18.5 13,24 3.5,18.5 3.5,7.5"/><path d="M13 2 9 13M22.5 7.5 13 9M22.5 18.5 17 9M13 24 17 13M3.5 18.5 13 17M3.5 7.5 9 17"/></svg>
-    <svg class="mb-close" viewBox="0 0 26 26" fill="none" stroke="#f1ebe3" stroke-width="1.8" stroke-linecap="round"><path d="M7 7l12 12M19 7 7 19"/></svg>
-  </button>
 </header>
 
-<svg id="iris" aria-hidden="true"><defs><mask id="irisMask"><rect width="100%" height="100%" fill="#fff"/><polygon id="irisHole" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="#070606" mask="url(#irisMask)"/><polygon id="irisEdge" fill="none" stroke="#f0221b" stroke-width="1.5" opacity=".7"/></svg>
+<div class="veil" id="veil" aria-hidden="true"><i class="v-base"></i><i class="v-warm"></i><i class="v-cool"></i><svg class="v-mark" viewBox="0 0 557.1 724.5"><use href="#mark"/></svg></div>
 
 <main id="main">
 <!-- ===================================================== HOME -->
 <section class="view" data-view="home">
-  <div class="hero" id="hero" data-tool="turn" data-tool-label="pull focus">
+  <div class="hero" id="hero" data-tool="turn">
     <img class="hero-still" src="img/cover.webp" alt="The logo in glass in front of warm, out-of-focus light">
     <canvas id="heroCanvas" aria-label="The cover image seen through an old lens. Move or drag to choose what is in focus."></canvas>
     <div class="hero-text">
       <h1>Umut Dündar</h1>
       <p class="sub"><span class="star">✱</span><b>Material &amp; design specialist</b><span class="mute">B&amp;Y srl · Italy</span></p>
     </div>
-    <p class="hint" id="hint">Move to pull focus<br>Tap to flare</p>
     <a class="cue" href="#work" aria-label="Scroll to the work"><span>Work</span><i></i></a>
   </div>
 
@@ -79,16 +75,7 @@
       <h2 id="bdcT" class="horizon rf"><span class="star">✱</span>Biodesign Challenge</h2>
       <p class="rf">Two of my projects went to the <a href="https://www.biodesignchallenge.org/" target="_blank" rel="noopener">Biodesign Challenge</a> with the Politecnico di Milano team: an international competition for design that works with living systems.</p>
     </div>
-    <div class="bdc-grid">
-      <a class="bdc-card rf" href="#case-manta" data-case="manta">
-        <div class="ph"><img src="img/x/manta-river-b.webp" alt="A render of the MantaFlow filter in a clear river" loading="lazy"></div>
-        <div class="txt"><span class="yr">2026</span><h3>MantaFlow Filter</h3><p>A filter for the Lambro, one of Italy's most microplastic-laden rivers. It borrows from manta rays and fish to run on the current alone, and a living lining hosts bacteria that break down the plastic it catches.</p><span class="go">Open the project →</span></div>
-      </a>
-      <a class="bdc-card rf" href="#case-radicula" data-case="radicula">
-        <div class="ph"><img src="img/c-radicula.webp" alt="Radicula hydrogel textile along the Naviglio" loading="lazy"></div>
-        <div class="txt"><span class="yr">2025 · Finalist</span><h3>Radicula</h3><p>A hemp and alginate textile that keeps the plants of the Navigli watered as the water drops.</p><span class="go">Open the project →</span></div>
-      </a>
-    </div>
+    <div class="frames two" id="bdcFrames"></div>
   </section>
 
   <div class="wrap intro">
@@ -520,7 +507,7 @@
 <section class="view" data-view="design-language">
   <div class="wrap dl-hero">
     <h1 class="rf">Glass <span>&amp;</span> Grain</h1>
-    <p class="lead rf">The design language of this site. Things come into focus, glow and leave a trace, like old film run through a projector. Red marks what matters.</p>
+    <p class="lead rf">The design language of this site. Things come into focus, glow and leave a trace, like old film run through a projector. The red ✱ marks what matters.</p>
   </div>
 
   <div class="wrap sec">
@@ -528,7 +515,7 @@
     <div class="principles rf">
       <div><h4>Focus is the interaction</h4><p>Content arrives soft and sharpens. The cursor, or your thumb, decides what is in focus.</p></div>
       <div><h4>Dark ground, lit work</h4><p>Work sits on near-black, lit like a render. Images carry the colour; the interface stays quiet.</p></div>
-      <div><h4>Red marks the thread</h4><p>The ✱ and the red horizon line from the printed portfolio point to the one thing to read next.</p></div>
+      <div><h4>Red belongs to the ✱</h4><p>The asterisk from the printed portfolio is the only red on the page. Everything you can press is warm cream.</p></div>
       <div><h4>Imperfect on purpose</h4><p>Grain, halation, light leaks and afterimages: the faults of old film, used as texture.</p></div>
     </div>
   </div>
@@ -549,10 +536,10 @@
     <h2 class="horizon rf">Type</h2>
     <div class="type-spec rf">
       <div class="t"><small>Display · Montserrat Alternates 800</small><span style="font:800 clamp(40px,7vw,88px)/1 var(--display);letter-spacing:-.02em">Umut Dündar</span></div>
-      <div class="t"><small>Title · Alternates 700, red ✱</small><span style="font:700 clamp(28px,4vw,48px)/1.05 var(--display);color:var(--red)">✱Flow Kitchen</span></div>
+      <div class="t"><small>Title · Alternates 700, red ✱</small><span style="font:700 clamp(28px,4vw,48px)/1.05 var(--display)"><span class="star">✱</span>Flow Kitchen</span></div>
       <div class="t"><small>Lead · Alternates 400</small><span style="font:400 clamp(20px,2.4vw,28px)/1.3 var(--display)">Mobile cooking unit with its own ventilation</span></div>
       <div class="t"><small>Body · Montserrat 400, 16px</small><span>A compact, mobile cooking station with built-in ventilation, power and modular storage, for cooking alone or together.</span></div>
-      <div class="t"><small>Label · Alternates 500, 13px</small><span style="font:500 13px var(--display);color:var(--mute)">Collaboration with Braun · 2026</span></div>
+      <div class="t"><small>Label · Montserrat 500, 14px</small><span style="font:500 14px var(--body);color:var(--mute)">Collaboration with Braun · 2026</span></div>
     </div>
   </div>
 
@@ -560,7 +547,7 @@
     <h2 class="horizon rf">Motifs</h2>
     <div class="motifs rf">
       <div class="motif"><span style="font:800 72px/1 var(--display);color:var(--red)">✱</span><div><h4>The asterisk</h4><p>Signature, bullet and active state. Never decoration alone.</p></div></div>
-      <div class="motif"><div class="horizon in" style="margin:30px 0 0 28px;width:auto"></div><div><h4>Red horizon</h4><p>Runs from the screen edge into every title, drawn in when the title comes into focus.</p></div></div>
+      <div class="motif"><div class="horizon in" style="margin:30px 0 0 28px;width:auto"></div><div><h4>Warm horizon</h4><p>Runs under every title like the last light of the day, drawn in when the title comes into focus.</p></div></div>
       <div class="motif"><svg class="motif-mark" viewBox="0 0 557.1 724.5"><use href="#mark"/></svg><div><h4>The glass mark</h4><p>The logo as three slabs of glass, lit from behind by warm light.</p></div></div>
       <div class="motif"><span class="film-swatch" aria-hidden="true"></span><div><h4>An old lens over everything</h4><p>Every page is seen through one sheet of old glass: the corners go soft, the blacks fade toward green, and warm light leaks drift across as you scroll.</p></div></div>
       <div class="motif"><span style="font:600 28px var(--display);color:var(--amber);text-shadow:0 0 10px #ff8a2b99">01&nbsp;&nbsp;02&nbsp;&nbsp;03</span><div><h4>Frame numbers</h4><p>Projects are numbered frames, like the edge print on a film strip.</p></div></div>
@@ -576,8 +563,8 @@
         <div class="txt"><h4><span>✱</span> Rack focus</h4><p>Content enters out of focus and sharpens. Hover or tap to pull focus.</p></div>
       </div>
       <div class="demo rf">
-        <div class="box iris-demo" id="irisDemo"><svg viewBox="-50 -50 100 100"><circle r="46" fill="#1a1412" stroke="#2a2420"/><g id="blades"></g></svg></div>
-        <div class="txt"><h4><span>✱</span> Iris transition</h4><p>Pages change through a six-blade iris that closes, turns and opens again. Tap it.</p></div>
+        <div class="box ripple-demo" id="veilDemo" role="button" tabindex="0" aria-label="Play the page transition"><span>Tap to play it</span></div>
+        <div class="txt"><h4><span>✱</span> Light leak</h4><p>Pages change through warm light rolling over soft glass, like the burnt end of a film reel. Tap it.</p></div>
       </div>
       <div class="demo rf">
         <div class="box rake" id="rakeDemo" data-tool="lamp" style="aspect-ratio:auto"><img class="dark" src="img/geo-red.webp" alt=""><img class="lit" src="img/geo-red.webp" alt="Red geopolymer bar in a hand"></div>
@@ -589,7 +576,7 @@
       </div>
       <div class="demo rf">
         <div class="box" style="display:grid;place-items:center;background:#0c0a09"><div class="stage" style="width:60%"><img src="img/fk-product.webp" alt=""><button class="hot" style="left:41%;top:34%" data-l="Ventilation" aria-expanded="false"></button></div></div>
-        <div class="txt"><h4><span>✱</span> Hotspots</h4><p>Pulsing red points open a detail. On touch the label stays open until the next tap.</p></div>
+        <div class="txt"><h4><span>✱</span> Hotspots</h4><p>Pulsing points open a detail. On touch the label stays open until the next tap.</p></div>
       </div>
       <div class="demo rf">
         <div class="box drop-demo" id="dropDemo"><h2 data-solid>Catch me</h2></div>
@@ -604,19 +591,19 @@
       <div><h4>Slow ease</h4><p>cubic-bezier(.2,.7,0,1): fast start, long settle, like a focus ring coming to rest.</p></div>
       <div><h4>0.6 – 1.2 s</h4><p>Focus pulls are slow on purpose. Buttons answer in 0.3 s.</p></div>
       <div><h4>Phones first</h4><p>Touch replaces hover: drag the bead from its corner, tap to toggle, tilt the phone and the dropped bead rolls.</p></div>
-      <div><h4>Calm when asked</h4><p>With reduced motion on, grain, afterimages, ripples and the iris switch off; everything is simply sharp.</p></div>
+      <div><h4>Calm when asked</h4><p>With reduced motion on, grain, afterimages, ripples and the light leak switch off; everything is simply sharp.</p></div>
     </div>
   </div>
 </section>
 </main>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/film.js?v=20261221d"></script>
-<script src="js/lens.js?v=20261221d"></script>
-<script src="js/tool.js?v=20261221d"></script>
-<script src="js/research.js?v=20261221d"></script>
-<script src="js/projects.js?v=20261221d"></script>
-<script src="js/app.js?v=20261221d"></script>
-<script src="js/kitchen-app.js?v=20261221d"></script>
+<script src="js/film.js?v=20261221e"></script>
+<script src="js/lens.js?v=20261221e"></script>
+<script src="js/tool.js?v=20261221e"></script>
+<script src="js/research.js?v=20261221e"></script>
+<script src="js/projects.js?v=20261221e"></script>
+<script src="js/app.js?v=20261221e"></script>
+<script src="js/kitchen-app.js?v=20261221e"></script>
 </body>
 </html>

@@ -56,10 +56,15 @@ const FEATS = [
 ];
 /* [name, x%, y%] measured on img/fk-exploded.webp, matched to the labelled slide */
 const PARTS = [['PC splash panel', 20.6, 12.9], ['LED light', 18.8, 4.1], ['Oil filter', 37.5, 19.3], ['SMPS power supply', 29.5, 41], ['Driver motor', 34.9, 48.3], ['Centrifugal fan motor', 61.8, 58.8], ['Air duct', 57.1, 77.2], ['Activated carbon filter', 11.3, 79.4], ['Cable winder', 40, 85.8]];
-const COLORS = [['Darkroom', '#070606', 'ground'], ['Tray', '#110e0d', 'raised surfaces'], ['Paper', '#f1ebe3', 'text'], ['Smoke', '#9a918a', 'secondary text'],
-  ['Ember', '#f0221b', '✱, lines, active'], ['Tungsten', '#ff8a2b', 'numbers, warm light'], ['Halation', '#ffd2a1', 'glow, hints'], ['Glass', '#bfe2ff', 'the mark, cool light']];
+const COLORS = [['Darkroom', '#070606', 'ground'], ['Tray', '#110e0d', 'raised surfaces'], ['Paper', '#f1ebe3', 'text'], ['Smoke', '#b9afa6', 'secondary text'],
+  ['Ember', '#f0221b', 'the ✱ only'], ['Tungsten', '#ff8a2b', 'graphs, warm light'], ['Lamp cream', '#ffd2a1', 'buttons, labels'], ['Glass', '#bfe2ff', 'the mark, cool light']];
+/* the two Biodesign Challenge entries, shown in the same frames as the other work */
+const BDC = [
+  { t: 'MantaFlow Filter', d: 'A river filter that runs on the current and hosts bacteria that eat microplastic', tag: '2026', img: 'x/manta-river-b', c: 'manta' },
+  { t: 'Radicula', d: 'A hemp and alginate textile that keeps the plants of the Navigli watered', tag: '2025 · Finalist', img: 'c-radicula', c: 'radicula' },
+];
 const TOOLCARDS = [
-  ['hand', 'Hand', '1', 'The default. Over a link it closes in, over the cover it pulls focus, over a sample it becomes a raking light.'],
+  ['hand', 'Hand', '1', 'The default. Over a link it closes in, over the cover it moves the lens, over a sample it becomes a raking light.'],
   ['loupe', 'Loupe', '2', 'Magnifies any picture on the site, 2.4×. Pictures marked for detail get it even with the hand.'],
   ['pick', 'Colour', '3', 'Reads the colour under it, from photos too. Click to copy the hex and keep it in the belt.'],
   ['measure', 'Caliper', '4', 'Hover to read the size of anything. Drag to measure a distance and an angle.'],
@@ -70,32 +75,33 @@ const TOOLCARDS = [
 const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
 const watch = (root) => $$('.rf,.sec,.horizon,.parts', root).forEach(el => io.observe(el));
 
-/* ---------------- iris page transition ---------------- */
-const hole = $('#irisHole'), edge = $('#irisEdge');
-function irisPts(r, rot) {
-  const cx = innerWidth / 2, cy = innerHeight / 2;
-  return Array.from({ length: 6 }, (_, i) => { const a = rot + i * Math.PI / 3; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+/* ---------------- page transition: warm light rolls over soft glass ----------------
+   window.softCut(fn) covers the page, runs fn while it is covered, then clears. */
+const veil = $('#veil'), COVER = 520, CLEAR = 1000;
+let cutId = 0, cutAnims = [];
+const endCut = () => { cutAnims.forEach(x => x.cancel()); cutAnims = []; veil.classList.remove('on'); };
+function softCut(fn) {
+  if (calm || !veil.animate) { fn(); return; }
+  const id = ++cutId; endCut(); veil.classList.add('on');
+  const T = COVER + CLEAR, k = COVER / T, [base, warm, cool, mark] = veil.children;
+  const play = (el, frames) => cutAnims.push(el.animate(frames, { duration: T, fill: 'both' }));
+  const inn = 'cubic-bezier(.4,0,.2,1)', out = 'cubic-bezier(.35,0,.15,1)';
+  play(base, [{ opacity: 0, easing: inn }, { opacity: 1, offset: k * .92 }, { opacity: 1, offset: k * 1.12, easing: out }, { opacity: 0 }]);
+  play(warm, [{ opacity: 0, transform: 'translate(62%,18%) scale(.55)', easing: inn }, { opacity: .85, transform: 'translate(8%,2%) scale(.8)', offset: k, easing: out }, { opacity: 0, transform: 'translate(-58%,-16%) scale(1.05)' }]);
+  play(cool, [{ opacity: 0, transform: 'translate(-50%,-26%) scale(.5)', easing: inn }, { opacity: .7, transform: 'translate(-12%,-6%) scale(.6)', offset: k, easing: out }, { opacity: 0, transform: 'translate(40%,20%) scale(.8)' }]);
+  play(mark, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 0, transform: 'scale(.92)', offset: k * .45, easing: inn }, { opacity: .8, transform: 'scale(1)', offset: k * 1.1, easing: out }, { opacity: 0, transform: 'scale(1.14)', offset: k + (1 - k) * .6 }, { opacity: 0, transform: 'scale(1.14)' }]);
+  setTimeout(() => { if (id === cutId) fn(); }, COVER);
+  setTimeout(() => { if (id === cutId) endCut(); }, T + 40);
 }
-function iris(from, to, ms, done) {
-  const big = Math.hypot(innerWidth, innerHeight) * .62, t0 = performance.now();
-  const step = (now) => {
-    const k = clamp((now - t0) / ms, 0, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    const v = from + (to - from) * e, pts = irisPts(v * big, (1 - v) * 1.4);
-    hole.setAttribute('points', pts); edge.setAttribute('points', pts);
-    if (k < 1) requestAnimationFrame(step); else done && done();
-  };
-  requestAnimationFrame(step);
-}
-const irisOpen = () => { hole.setAttribute('points', irisPts(9999, 0)); edge.setAttribute('points', ''); };
-irisOpen();
+window.softCut = softCut;
 
 /* ---------------- router ---------------- */
 const VIEWS = ['home', 'about', 'contact', 'flow-kitchen', 'design-language'];
-const inits = {}, onShow = {}, onHide = {};
+const inits = {}, onShow = {}, onHide = {}, phone = matchMedia('(max-width:760px)');
 let current = null;
 function show(name, anchor) {
   $$('.view').forEach(v => v.classList.toggle('on', v.dataset.view === name));
-  const navKey = name === 'about' ? '#about' : name === 'contact' ? '#contact' : '#work';
+  const navKey = name === 'about' ? '#about' : name === 'contact' ? '#contact' : name === 'home' && !anchor && phone.matches ? '#home' : '#work';
   $$('.links a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === navKey ? 'page' : 'false'));
   const TITLES = { home: 'Material and design specialist', about: 'About', contact: 'Contact', 'flow-kitchen': 'Flow Kitchen', 'design-language': 'Design language' };
   document.title = name === 'home' ? 'Umut Dündar — ' + TITLES.home : `${TITLES[name]} — Umut Dündar`;
@@ -113,38 +119,45 @@ function route() {
   const name = anchor ? anchor.closest('.view').dataset.view : VIEWS.includes(h) ? h : 'home';
   setMenu(false);
   if (current === null || calm) { show(name, anchor); return; }
-  if (name === current) { (anchor || document.body).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return; }
-  iris(1, 0, 380, () => { show(name, anchor); setTimeout(() => iris(0, 1, 620, irisOpen), 60); });
+  if (name === current) { cutId++; endCut(); (anchor || document.body).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return; }
+  softCut(() => show(name, anchor));
 }
 addEventListener('hashchange', route);
 /* top bar: once you scroll, it folds into the logo; the logo then opens the links beside it */
-const nav = $('.nav'), brand = $('.brand'), links = $('#links'), phone = matchMedia('(max-width:760px)');
+const nav = $('.nav'), brand = $('.brand'), links = $('#links');
 function fly() {
   const b = brand.offsetLeft;
   links.style.setProperty('--dx0', (b - links.offsetLeft) + 'px');
   links.style.setProperty('--dx', (b + 56 - links.offsetLeft) + 'px');
 }
-function peek(o) { nav.classList.toggle('peek', o); brand.setAttribute('aria-expanded', o); }
+function peek(o) { nav.classList.toggle('peek', o); brandAria(); }
+/* the logo is a link home at the top of a wide page, and a menu button everywhere else */
+function brandAria() {
+  const open = document.body.classList.contains('menu-open'), c = nav.classList.contains('compact');
+  if (phone.matches) { brand.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); brand.setAttribute('aria-expanded', open); brand.setAttribute('role', 'button'); }
+  else if (c) { brand.setAttribute('aria-label', 'Menu'); brand.setAttribute('aria-expanded', nav.classList.contains('peek')); brand.setAttribute('role', 'button'); }
+  else { brand.setAttribute('aria-label', 'Umut Dündar, home'); brand.removeAttribute('aria-expanded'); brand.removeAttribute('role'); }
+}
 function navState() {
   const c = scrollY > 120;
   if (c !== nav.classList.contains('compact')) {
     nav.classList.toggle('compact', c);
-    brand.setAttribute('aria-label', c ? 'Menu' : 'Umut Dündar, home');
-    if (c) brand.setAttribute('aria-expanded', 'false'); else { peek(false); brand.removeAttribute('aria-expanded'); }
+    if (!c) peek(false); else brandAria();
   }
   nav.classList.toggle('solid', scrollY > 60 && !c);
 }
 brand.addEventListener('click', (e) => {
+  if (phone.matches) { e.preventDefault(); setMenu(!document.body.classList.contains('menu-open')); return; }
   if (!nav.classList.contains('compact')) return;
-  e.preventDefault();
-  if (phone.matches) $('#menuBtn').click(); else peek(!nav.classList.contains('peek'));
+  e.preventDefault(); peek(!nav.classList.contains('peek'));
 });
 links.addEventListener('click', (e) => { if (e.target.closest('a')) peek(false); });
 document.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nav')) peek(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('peek')) { peek(false); brand.focus(); } });
 addEventListener('resize', fly);
 document.fonts && document.fonts.ready.then(fly);
-fly(); navState();
+fly(); navState(); brandAria();
+brand.addEventListener('keydown', (e) => { if (e.key === ' ' && brand.getAttribute('role') === 'button') { e.preventDefault(); brand.click(); } });
 addEventListener('scroll', navState, { passive: true });
 /* option rows that run off a phone screen fade at the edge, until you reach the end */
 (function segFade() {
@@ -158,10 +171,9 @@ addEventListener('scroll', navState, { passive: true });
 })();
 function setMenu(o) {
   document.body.classList.toggle('menu-open', o);
-  const b = $('#menuBtn'); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+  brandAria();
 }
-$('#menuBtn').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('#menuBtn').focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); brand.focus(); } });
 phone.addEventListener('change', () => setMenu(false));
 document.addEventListener('click', (e) => { if (e.defaultPrevented) return; const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
 
@@ -169,7 +181,7 @@ document.addEventListener('click', (e) => { if (e.defaultPrevented) return; cons
    HOME
    ============================================================ */
 let lens = null, heroSeen = true;
-inits.home = () => {
+inits.home = (root) => {
   const hero = $('#hero'), canvas = $('#heroCanvas'), img = new Image();
   // the cover, seen through an old swirling lens
   img.onload = () => {
@@ -186,7 +198,7 @@ inits.home = () => {
   const aim = (x, y) => { if (!lens) return; const r = canvas.getBoundingClientRect(); const u = (x - r.left) / r.width, v = (y - r.top) / r.height; if (u < 0 || u > 1 || v < 0 || v > 1) return; lens.focus(u, v); lens.tilt(u - .5, v - .5); idleT = performance.now(); };
   hero.addEventListener('pointermove', (e) => aim(e.clientX, e.clientY));
   hero.addEventListener('pointerdown', (e) => {
-    aim(e.clientX, e.clientY); $('#hint').style.opacity = 0;
+    aim(e.clientX, e.clientY);
     // a tap flares the lens: it racks out and back into focus
     if (lens && !calm) lens.rack(.7);
   });
@@ -200,43 +212,24 @@ inits.home = () => {
 
   // the work, as numbered frames
   const frames = $('#frames');
-  const manta = '<div class="manta"><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M50 8c6 0 9 6 12 12 8-2 22-4 38 6-12 2-22 8-30 16-4 4-10 8-12 18-2-6-3-10-8-10s-6 4-8 10c-2-10-8-14-12-18C22 34 12 28 0 26c16-10 30-8 38-6 3-6 6-12 12-12z"/></svg></div>';
-  frames.innerHTML = PROJECTS.map((p, i) => {
-    const ext = p.href && p.href.startsWith('http');
-    return `<a class="frame open${p.wide ? ' wide' : ''}" href="${p.c ? '#case-' + p.c : p.href || '#work'}" data-cat="${p.cat}" ${ext ? 'target="_blank" rel="noopener"' : ''} ${p.lab ? 'data-lab="1"' : ''} ${p.c ? `data-case="${p.c}"` : ''}>
-      ${p.manta ? manta : `<img src="img/${p.img}.webp" alt="" loading="lazy"><img class="sharp" src="img/${p.img}.webp" alt="" loading="lazy" aria-hidden="true">`}
-      <span class="no">▸ ${String(i + 1).padStart(2, '0')}</span><span class="tag">${p.go || 'Open case'}</span>
+  const frame = (p, i) => `<a class="frame open${p.wide ? ' wide' : ''}" href="${p.c ? '#case-' + p.c : p.href}" data-cat="${p.cat || 'bio'}" ${p.c ? `data-case="${p.c}"` : ''}>
+      <img src="img/${p.img}.webp" alt="" loading="lazy"><img class="sharp" src="img/${p.img}.webp" alt="" loading="lazy" aria-hidden="true">
+      <span class="no">▸ ${String(i + 1).padStart(2, '0')}</span><span class="tag">Open case</span>
       <div class="meta"><small>${p.tag}</small><h3>${p.t}</h3><p>${p.d}</p></div>
     </a>`;
-  }).join('');
-  // liquid focus: over a blurred frame, three soft drops trail the pointer and show the sharp picture through them
-  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !calm) {
-    let on = null, raf = 0, R = 0, RT = 0, tx = 0, ty = 0;
-    const d = [{ x: 0, y: 0, k: .32 }, { x: 0, y: 0, k: .16 }, { x: 0, y: 0, k: .08 }];
-    const tick = () => {
-      if (!on) { raf = 0; return; }
-      R += (RT - R) * .14;
-      d.forEach((p, i) => { p.x += (tx - p.x) * p.k; p.y += (ty - p.y) * p.k; const s = on.style; s.setProperty(`--x${i + 1}`, p.x.toFixed(1) + 'px'); s.setProperty(`--y${i + 1}`, p.y.toFixed(1) + 'px'); s.setProperty(`--r${i + 1}`, (R * [1, .72, .5][i]).toFixed(1) + 'px'); });
-      if (RT === 0 && R < 1) { on.classList.remove('liquid'); on = null; raf = 0; return; }
-      raf = requestAnimationFrame(tick);
-    };
-    frames.addEventListener('pointerover', (e) => {
-      const f = e.target.closest('.frame'); if (!f || !f.querySelector('.sharp')) return;
-      if (f === on) { RT = Math.max(110, f.getBoundingClientRect().width * .26); if (!raf) raf = requestAnimationFrame(tick); return; }
-      if (on) on.classList.remove('liquid');
-      const r = f.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top;
-      d.forEach(p => { p.x = tx; p.y = ty; }); on = f; R = 0; RT = Math.max(110, r.width * .26);
-      f.classList.add('liquid'); if (!raf) raf = requestAnimationFrame(tick);
-    });
-    frames.addEventListener('pointermove', (e) => { if (!on) return; const r = on.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; });
-    frames.addEventListener('pointerout', (e) => { if (on && !on.contains(e.relatedTarget)) RT = 0; });
-    // press: the drop floods the whole frame
-    frames.addEventListener('pointerdown', () => { if (on) RT = on.getBoundingClientRect().width * 1.4; });
+  frames.innerHTML = PROJECTS.map(frame).join('');
+  const bdc = $('#bdcFrames');
+  bdc.innerHTML = BDC.map(frame).join('');
+  // no pointer to hover with: a frame clears while it is the one you are looking at
+  if (calm) $$('.frame', root).forEach(f => f.classList.add('clear'));
+  else if (!matchMedia('(hover:hover)').matches) {
+    const fo = new IntersectionObserver((es) => es.forEach(e => e.target.classList.toggle('clear', e.isIntersecting)), { rootMargin: '-30% 0px -30% 0px', threshold: .35 });
+    $$('.frame', root).forEach(f => fo.observe(f));
   }
-  frames.addEventListener('click', (e) => {
-    const f = e.target.closest('.frame'); if (!f) return;
-    if (f.dataset.case) { e.preventDefault(); openCase(f.dataset.case); }
-  });
+  [frames, bdc].forEach(w => w.addEventListener('click', (e) => {
+    const f = e.target.closest('.frame'); if (!f || !f.dataset.case || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault(); softCut(() => openCase(f.dataset.case));
+  }));
   const filters = $('#filters');
   filters.innerHTML = CATS.map(([k, l], i) => `<button class="chip" aria-pressed="${i === 0}" data-k="${k}">${l}</button>`).join('');
   filters.addEventListener('click', (e) => {
@@ -292,7 +285,7 @@ inits.about = () => {
   const R = ['day40', 'day22', 'day13', 'day44', 'day41', 'day14', 'day51', 'day27', 'day36', 'day62', 'day24', 'day45', 'day53', 'day32', 'day59', 'day49', 'day63', 'ee'];
   const play = $('#play');
   play.innerHTML = R.map(k => `<button class="pic" aria-label="Open render"><img src="img/play/r-${k}.webp" alt="A Blender render from @renderdiaries" loading="lazy"></button>`).join('');
-  // the renders open like a lens aperture as they come into view
+  // the renders come up out of warm light as they scroll into view
   if (!calm) {
     const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('ap-in'); io.unobserve(e.target); } }), { threshold: .2 });
     $$('.pic', play).forEach((p, i) => { p.classList.add('ap'); p.style.setProperty('--ap-d', (i % 4) * .09 + 's'); io.observe(p); });
@@ -306,7 +299,7 @@ inits.about = () => {
   dev.addEventListener('click', () => develop(dev));
   dev.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); develop(dev); } });
 };
-// the portrait develops every time you come to the page, once the iris has opened
+// the portrait develops every time you come to the page, once the light has cleared
 onShow.about = () => develop($('#develop'), 900);
 inits.contact = () => {
   $('#copyMail').addEventListener('click', async (e) => { const h = e.currentTarget.dataset.h; try { await navigator.clipboard.writeText(h); toast('Copied. Talk soon!'); } catch { toast(h); } });
@@ -335,7 +328,7 @@ inits['flow-kitchen'] = (root) => {
     $$('.hot', stage).forEach((h, j) => h.setAttribute('aria-expanded', j === i));
     $$('button', fl).forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     const f = FEATS[i];
-    det.innerHTML = `<img src="img/${f.img}.webp" alt="${f.t} detail render" data-tool="loupe"><div><h3>✱${f.t}</h3><p>${f.p}</p></div>`;
+    det.innerHTML = `<img src="img/${f.img}.webp" alt="${f.t} detail render" data-tool="loupe"><div><h3><span class="star">✱</span>${f.t}</h3><p>${f.p}</p></div>`;
     if (anim && !calm) det.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600, easing: 'cubic-bezier(.2,.7,0,1)' });
   };
   stage.addEventListener('click', (e) => { const h = e.target.closest('.hot'); h && pick(+h.dataset.i); });
@@ -434,23 +427,8 @@ inits['design-language'] = (root) => {
   rd.addEventListener('pointerenter', () => rd.classList.add('focused')); rd.addEventListener('pointerleave', () => rd.classList.remove('focused'));
   rd.addEventListener('click', () => rd.classList.toggle('focused'));
 
-  const g = $('#blades');
-  let open = 1, anim = 0;
-  const blades = (v, rot) => {
-    const R = 44, r = Math.max(.5, v * 40);
-    let s = `<defs><radialGradient id="ig"><stop offset="0" stop-color="#ffd2a1"/><stop offset=".6" stop-color="#ff8a2b"/><stop offset="1" stop-color="#f0221b"/></radialGradient></defs>`;
-    const pts = Array.from({ length: 6 }, (_, i) => { const a = rot + i * Math.PI / 3; return [r * Math.cos(a), r * Math.sin(a)]; });
-    s += `<polygon points="${pts.map(p => p.join(',')).join(' ')}" fill="url(#ig)"/>`;
-    pts.forEach((p, i) => { const a = rot + i * Math.PI / 3 + Math.PI / 2; s += `<line x1="${p[0]}" y1="${p[1]}" x2="${p[0] + R * 1.4 * Math.cos(a)}" y2="${p[1] + R * 1.4 * Math.sin(a)}" stroke="#3a302b" stroke-width="1.2"/>`; });
-    g.innerHTML = s;
-  };
-  blades(1, 0);
-  $('#irisDemo').addEventListener('click', () => {
-    cancelAnimationFrame(anim);
-    const from = open, to = open > .5 ? .12 : 1, t0 = performance.now(); open = to;
-    const step = (now) => { const k = clamp((now - t0) / 700, 0, 1), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e; blades(v, (1 - v) * 1.2); if (k < 1) anim = requestAnimationFrame(step); };
-    anim = requestAnimationFrame(step);
-  });
+  $('#veilDemo').addEventListener('click', () => softCut(() => {}));
+  $('#veilDemo').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); softCut(() => {}); } });
 
   rake($('#rakeDemo'));
   $$('.demo .hot', root).forEach(h => h.addEventListener('click', () => h.setAttribute('aria-expanded', h.getAttribute('aria-expanded') !== 'true')));

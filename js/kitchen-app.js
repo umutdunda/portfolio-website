@@ -71,7 +71,7 @@
     <h4 class="a-h">Appliances</h4><p class="a-sub">Braun appliances on the shared unit</p>
     ${S.appl.map((a, i) => `<button class="a-card c-${STATE[a.s][1]}${a.u === 'You' ? ' mine' : ''}" data-ap="${i}" ${a.s === 'use' || (a.s === 'res' && a.u !== 'You') ? 'aria-disabled="true"' : ''}>
       <span class="a-ic">${ico(a.i)}</span><span class="a-nm"><b>${a.n}</b><em>${STATE[a.s][0]}${a.u === 'You' ? ' by you' : ''}</em></span>
-      ${a.u ? `<span class="a-who"><small>User</small><b>${a.u}</b><small>Until</small><b>${a.t}</b></span>` : `<span class="a-act">Reserve</span>`}</button>`).join('')}
+      ${a.u ? `<span class="a-who"><small>${a.s === 'use' ? 'Used by' : 'Booked by'}</small><b>${a.u}</b><small>until</small><b>${a.t}</b></span>` : `<span class="a-act">Reserve</span>`}</button>`).join('')}
     <div class="a-key"><small>Status</small><span class="k-g">Available</span><span class="k-o">In use</span><span class="k-k">Reserved</span></div>`;
   const sess = () => `
     <h4 class="a-h">Sessions</h4><p class="a-sub">January 2026</p>
