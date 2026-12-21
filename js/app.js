@@ -360,7 +360,27 @@ inits['flow-kitchen'] = (root) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); r.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * r.clientWidth * .7, behavior: 'smooth' }); }
   }));
 };
-onShow['flow-kitchen'] = () => { const h = $('#fkHero'); h.classList.remove('in'); requestAnimationFrame(() => setTimeout(() => h.classList.add('in'), 80)); };
+onShow['flow-kitchen'] = () => { const h = $('#fkHero'); h.classList.remove('in'); requestAnimationFrame(() => setTimeout(() => h.classList.add('in'), 80)); fkBar(); };
+onHide['flow-kitchen'] = () => { document.body.classList.remove('on-fk'); };
+/* Flow Kitchen gets the same top bar as the other project pages */
+function fkBar() {
+  let bar = $('#fkBar');
+  if (!bar) {
+    const W = (window.WORK || []).filter(w => !w.lab && !w.bdc), i = Math.max(0, W.findIndex(w => w.k === 'fk')), n = W.length || 1;
+    const prev = W[(i + n - 1) % n] || {}, next = W[(i + 1) % n] || {};
+    const pad = (x) => String(x).padStart(2, '0');
+    bar = document.createElement('div'); bar.id = 'fkBar'; bar.className = 'case-bar fk-bar';
+    bar.innerHTML = `<a class="cb-back" href="#work"><span aria-hidden="true">←</span> All work</a>
+      <div class="cb-mid"><small>${pad(i + 1)} / ${pad(n)}</small><b>Flow Kitchen</b></div>
+      <div class="cb-nav"><button class="cb-go" type="button" data-fk-go="${prev.k}" aria-label="Previous project: ${prev.t}">←</button><button class="cb-go" type="button" data-fk-go="${next.k}" aria-label="Next project: ${next.t}">→</button><a class="case-x" href="#work" aria-label="Close">×</a></div>
+      <i class="cb-prog" aria-hidden="true"></i>`;
+    $('[data-view="flow-kitchen"]').prepend(bar);
+    bar.addEventListener('click', (e) => { const g = e.target.closest('[data-fk-go]'); if (g && window.goWork) window.goWork(g.dataset.fkGo); });
+    const upd = () => { if (current !== 'flow-kitchen') return; const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); bar.style.setProperty('--p', p.toFixed(4)); bar.classList.toggle('scrolled', scrollY > 40); };
+    addEventListener('scroll', upd, { passive: true }); bar._upd = upd;
+  }
+  document.body.classList.add('on-fk'); bar._upd();
+}
 
 /* ============================================================
    DESIGN LANGUAGE

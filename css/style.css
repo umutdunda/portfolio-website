@@ -1173,6 +1173,21 @@ kbd,code,pre,samp{font-variant-numeric:slashed-zero;font-feature-settings:"zero"
 .case-bar .case-x{position:static;width:44px;height:44px;font-size:24px}
 .cb-prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--red);box-shadow:0 0 10px var(--red);transform-origin:left;transform:scaleX(var(--p,0))}
 .case-in{margin-top:clamp(28px,5svh,60px)}
+/* Flow Kitchen: the project bar replaces the site bar on this page */
+.fk-bar{position:fixed;inset:0 0 auto 0;z-index:61;padding-top:max(12px,env(safe-area-inset-top));background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background .4s,border-color .4s}
+.fk-bar.scrolled{background:#090706d9;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-color:var(--line)}
+.fk-bar.scrolled .cb-mid{opacity:1;transform:none}
+.fk-bar .cb-back,.fk-bar .cb-nav>*{background:#0d0a0999;color:var(--ink);text-decoration:none}
+.on-fk .nav{display:none}
+.on-fk .p-hero .wrap{padding-top:80px}
+/* phone: a tall screen crops the wide render to the cart's dark side, so the picture
+   takes the top of the screen at a height where the whole cart fits, and fades into the title */
+@media(max-width:760px) and (orientation:portrait){
+  .era button{white-space:normal;min-width:0}
+  .era button span{display:block;line-height:1.25;padding-right:6px}
+  #fkHero img{top:64px;height:58svh;object-position:86% 50%}
+  #fkHero::after{background:linear-gradient(0deg,#070606 0,#070606 calc(42svh - 70px),#07060600 calc(42svh + 40px)),linear-gradient(180deg,#070606 0,#07060600 110px)}
+}
 .case-end{margin-bottom:0}
 
 /* more work: a curved rail */
