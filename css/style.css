@@ -5,7 +5,7 @@
 :root{
   color-scheme:dark;
   --bg:#070606; --bg-2:#110e0d; --ink:#f1ebe3; --mute:#b9afa6; --line:#2a2420;
-  --red:#a9d3f2; --alarm:#f0221b; --amber:#ff8a2b; --halo:#ffd2a1; --glass:#bfe2ff; --teal:#3fe0c5; --green:#59f07a;
+  --red:#ffd2a1; --alarm:#f0221b; --amber:#ff8a2b; --halo:#ffd2a1; --glass:#bfe2ff; --teal:#3fe0c5; --green:#59f07a;
   --display:"Montserrat Alternates",system-ui,sans-serif;
   --body:"Montserrat",system-ui,sans-serif;
   --lens:cubic-bezier(.2,.7,0,1);
@@ -942,7 +942,7 @@ kbd,code,pre,samp{font-variant-numeric:slashed-zero;font-feature-settings:"zero"
 /* ---------- footers hand you over to the contact page ---------- */
 .foot-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px}
 .foot-row .say{text-decoration:none;display:block}
-.foot-row .say:hover span{display:inline-block;transform:rotate(60deg);transition:transform .5s var(--lens)}
+.foot-row .say span{display:inline-block;position:relative;transition:transform .5s var(--lens)}.foot-row .say:hover span{transform:rotate(60deg)}
 .foot-row .small{flex-basis:100%;margin-top:10px}
 
 /* ---------- contact page ---------- */
@@ -1948,3 +1948,12 @@ a.film .film-play{background:var(--noise),var(--amber)}
   .pl-build .bd-units{gap:0}
   .pl-build .bd-units button{flex:1 1 auto;padding:9px 10px}
 }
+/* the asterisk turns with the cursor's film afterimage: a red and a green ghost trailing behind it */
+.foot-row .say span::before,.foot-row .say span::after{content:"\2731";position:absolute;inset:0;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.foot-row .say span::before{color:rgb(240,34,27)}
+.foot-row .say span::after{color:rgb(63,224,197)}
+.foot-row .say:hover span::before{animation:ghostR .75s cubic-bezier(.16,1,.3,1)}
+.foot-row .say:hover span::after{animation:ghostG .75s cubic-bezier(.16,1,.3,1)}
+@keyframes ghostR{0%{opacity:0;transform:translateX(.04em) rotate(0)}18%{opacity:.75;transform:translateX(.05em) rotate(-30deg)}100%{opacity:0;transform:translateX(.03em) rotate(-8deg)}}
+@keyframes ghostG{0%{opacity:0;transform:translateX(-.04em) rotate(0)}18%{opacity:.6;transform:translateX(-.05em) rotate(-18deg)}100%{opacity:0;transform:translateX(-.03em) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.foot-row .say span::before,.foot-row .say span::after{animation:none!important}}
