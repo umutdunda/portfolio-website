@@ -28,7 +28,7 @@ const SAMPLES = [
   ['geo-matrix', 'colour matrix'], ['geo-mortar', 'mortar and grain'],
 ];
 const EDU = [['2024 –', 'Politecnico di Milano', 'MSc Integrated Product Design'], ['2017 – 23', 'Middle East Technical University, Ankara', 'BSc Industrial Design']];
-const EXP = [['Now', 'B&Y srl', 'Material and design specialist'], ['✱', 'OTTAN', 'Material designer'], ['✱', 'Loopac', 'Design intern'], ['✱', 'Armin Asansör', 'Design intern']];
+const EXP = [['Now', 'B&Y srl', 'Material and design specialist'], ['', 'OTTAN', 'Material designer'], ['', 'Loopac', 'Design intern'], ['', 'Armin Asansör', 'Design intern']];
 const ACH = [
   ['2026', 'Biodesign Challenge', `<a href="#case-manta" data-case="manta">MantaFlow Filter →</a>`],
   ['2025', 'Biodesign Challenge finalist', `<a href="#case-radicula" data-case="radicula">Radicula →</a>`],
@@ -57,7 +57,7 @@ const FEATS = [
 /* [name, x%, y%] measured on img/fk-exploded.webp, matched to the labelled slide */
 const PARTS = [['PC splash panel', 20.6, 12.9], ['LED light', 18.8, 4.1], ['Oil filter', 37.5, 19.3], ['SMPS power supply', 29.5, 41], ['Driver motor', 34.9, 48.3], ['Centrifugal fan motor', 61.8, 58.8], ['Air duct', 57.1, 77.2], ['Activated carbon filter', 11.3, 79.4], ['Cable winder', 40, 85.8]];
 const COLORS = [['Darkroom', '#070606', 'ground'], ['Tray', '#110e0d', 'raised surfaces'], ['Paper', '#f1ebe3', 'text'], ['Smoke', '#b9afa6', 'secondary text'],
-  ['Ember', '#e8794a', 'the ✱ only'], ['Tungsten', '#ff8a2b', 'graphs, warm light'], ['Lamp cream', '#ffd2a1', 'buttons, labels'], ['Glass', '#bfe2ff', 'the mark, cool light']];
+  ['Ember', '#e8622a', 'graphs, progress'], ['Tungsten', '#ff8a2b', 'graphs, warm light'], ['Lamp cream', '#ffd2a1', 'buttons, labels'], ['Glass', '#bfe2ff', 'the mark, cool light']];
 /* the two Biodesign Challenge entries, shown in the same frames as the other work */
 const BDC = [
   { t: 'MantaFlow Filter', d: 'A river filter that runs on the current and hosts bacteria that eat microplastic', tag: '2026', img: 'x/manta-river-b', c: 'manta' },
@@ -328,7 +328,7 @@ inits['flow-kitchen'] = (root) => {
     $$('.hot', stage).forEach((h, j) => h.setAttribute('aria-expanded', j === i));
     $$('button', fl).forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     const f = FEATS[i];
-    det.innerHTML = `<img src="img/${f.img}.webp" alt="${f.t} detail render" data-tool="loupe"><div><h3><span class="star">✱</span>${f.t}</h3><p>${f.p}</p></div>`;
+    det.innerHTML = `<img src="img/${f.img}.webp" alt="${f.t} detail render" data-tool="loupe"><div><h3><span class="star" aria-hidden="true"></span>${f.t}</h3><p>${f.p}</p></div>`;
     if (anim && !calm) det.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 600, easing: 'cubic-bezier(.2,.7,0,1)' });
   };
   stage.addEventListener('click', (e) => { const h = e.target.closest('.hot'); h && pick(+h.dataset.i); });
