@@ -1,0 +1,12 @@
+# source files, kept locally only
+braun final final/
+braun finel file/
+models/
+assets/
+TODO-assets.md
+
+# system
+Thumbs.db
+desktop.ini
+.DS_Store
+.claude/
