@@ -19,15 +19,43 @@ window.CASES = {
         comp: [['atm_p17_3698', 0, 0, 62, .895, 0], ['atm_p18_3940', 44, 46, 56, 1.777, 2]] },
       { k: 'Looking around', h: 'Small nudges that already work', p: 'Seoul\'s Yellow Carpets, bright patches at school crossings, keep children in one safe spot and make them easy for drivers to see. A tiny change with a big effect. CPTED, Crime Prevention Through Environmental Design, gave us the rest: light, visibility and a sense that someone cares about the place make it safer.' },
       { hmw: 'How might we turn bus stops, already spread across the whole city, into active safety zones where people may feel vulnerable?' },
+      { k: 'Sketches', h: 'Blend in, then stand out', p: 'We wanted the new parts to look like they belong to Milan\'s stops, and still catch your eye when you walk past. So we sketched shapes that borrow from the street furniture already there and then break away from it.',
+        comp: [['x/atm-sketch', 0, 0, 100, 1.132, 0]] },
       { k: 'Concept', h: 'A smart urban shelter', p: 'Selected stops become shelters with real-time monitoring, NFC emergency calls and a lit, safe place for anyone who feels insecure. We wanted it to speak the same language as Milan\'s stops, and still be easy to spot from across the street.', imgs: ['x/atm-day'] },
-      { k: 'Safety module', h: 'One product, two sides', p: 'It clips onto the pole that is already there. One side is for asking for help, the other side is for everyone waiting.', cards: [
+      { k: 'The parts', h: 'One product, two modules', p: 'The safety module is what you touch and see: the button and card reader, the info board and the lit triangle on top. The monitoring module is the small box under the roof that senses how busy the stop is.',
+        comp: [['x/atm-modules', 0, 0, 100, 1.212, 0]] },
+      { k: 'Safety module', h: 'One product, two sides', p: 'It clips onto the pole that is already there. One side is for asking for help, the other side is for everyone waiting.', grid: '3s', cards: [
         ['x/atm-mod-c', 'NFC phase', 'You tap the module with a card or phone. It recognises you, and a soft light confirms that the alert is ready.'],
         ['x/atm-mod-a', 'Button phase', 'Three modes: tap for low danger, hold 2 s for medium, hold 5 s for high. Each one gets a different response.'],
         ['x/atm-mod-b', 'Info board', 'The other side shows the buses live: white on time, orange delayed, red out of service. It has charging ports too.']] },
+      { k: 'Usage scenario', h: 'One night at the stop', p: 'From waiting alone to being on the way home, in three phases: card, button, app.', grid: 3, cards: [
+        ['x/atm-s1', '1. Waiting', 'She is alone at the stop, under the light.'],
+        ['x/atm-s2', '2. Card', 'She taps her card or phone, and the stop knows who is asking.'],
+        ['x/atm-s3', '3. Button', 'She presses for the level of help she needs.'],
+        ['x/atm-s4', '4. Alert', 'The light changes, so people nearby can see it too.'],
+        ['x/atm-s5', '5. App', 'Her phone takes over and shares where she is.'],
+        ['x/atm-s6', '6. Light', 'The light on top stays on while she waits.']] },
       { k: 'Try it', h: 'Press and hold', p: 'Hold the button the way you would at the stop. The longer you hold, the stronger the response, on the street and on your phone.', play: 'atm' },
-      { k: 'At night', h: 'The stop lights up with the level', p: 'Each level has its own light, so the stop itself shows from across the street that someone asked for help. Green for low, white for medium, red for high.', imgs: ['x/atm-three'] },
-      { k: 'Monitoring module', h: 'From personal safety to collective insight', p: 'Thermal and Wi-Fi sensors under the roof count people and phones at the stop, never faces. The data becomes a live heat map on the stop\'s own screen and on a city dashboard, so the police, the municipality and ATM can see when stops get crowded and where the city should add light, buses or people.',
+      { k: 'At night', h: 'The stop lights up with the level', p: 'Each level has its own light, so the stop itself shows from across the street that someone asked for help. Green for low, orange for medium, red for high.', imgs: ['x/atm-three'] },
+      { k: 'On your phone', h: 'Help that travels with you', p: 'The stop starts it, the ATM app carries on. These screens open behind the three levels.', grid: 4, fit: 'contain', phones: true, cards: [
+        ['x/atm-app-route', 'Low: the way home', 'Your route, the waiting time and the next bus.'],
+        ['x/atm-app-circle', 'Medium: your circle', 'You choose in advance who gets your location.'],
+        ['x/atm-app-call', 'High: live call', 'You are connected to an operator and stay on the line.'],
+        ['x/atm-app-sos', 'High: SOS', 'Say what kind of emergency it is with one tap.']] },
+      { k: 'Behind the button', h: 'What happens when you ask for help', p: 'A few steps run in the background between your tap and the message on your phone.', steps: ['You tap your card or phone and the reader recognises your ID', 'The light and sound answer, so you know it worked', 'If you press the button, the alert goes out over 4G to the ATM server', 'The server sends a real-time notification to your ATM app'], imgs: ['x/atm-flow'], fit: 'paper', wide: true },
+      { k: 'Monitoring module', h: 'From personal safety to collective insight', p: 'Thermal and Wi-Fi sensors under the roof count people and phones at the stop, never faces. The data becomes a live heat map on the stop\'s own screen and on a city dashboard, so the municipality can see when stops get crowded and where the city should add light, buses or people.',
         imgs: ['x/atm-cam', 'x/atm-heat'] },
+      { k: 'Behind the data', h: 'What the system sees and shares', p: 'The sensors only pick up that someone is there and how many devices are around. That is filtered on the board before anything leaves the stop.', steps: ['A thermal sensor detects people, a Wi-Fi sniffer counts devices', 'The circuit board collects and filters the readings', 'The stop\'s own display shows them live', 'The cloud platform passes them to the city dashboard'], imgs: ['x/atm-data'], fit: 'paper', wide: true },
+      { k: 'System map', h: 'Who gets what', p: 'The stop sits in the middle and sends each kind of information only where it is needed.', list: ['Milan Bus shares bus positions with the stop and the app', 'The police receive emergencies', 'The municipality receives anonymous data on how stops are used', 'Your emergency contacts see your position in real time'], imgs: ['x/atm-map'], fit: 'paper', wide: true },
+      { k: 'Components', h: 'What is inside', p: 'Eight parts, powered by the sun.', grid: 4, rows: 2, cards: [
+        ['x/atm-c-thermal', 'Thermal cam', 'Senses people at the stop.'],
+        ['x/atm-c-nfc', 'NFC reader', 'Reads your card or phone.'],
+        ['x/atm-c-pcb', 'PCB', 'Connects all the parts.'],
+        ['x/atm-c-speaker', 'Speaker', 'Answers with sound.'],
+        ['x/atm-c-button', 'Button', 'Sends the alert.'],
+        ['x/atm-c-led', 'LED strip', 'Lights up the level.'],
+        ['x/atm-c-inverter', 'Solar energy converter', 'Makes the solar power usable.'],
+        ['x/atm-c-solar', 'Solar panel', 'Powers the stop from the roof.']] },
       { k: 'Strategic placement', h: 'Not every stop, the right stops', p: 'Instead of fitting every stop, the units go where several lines cross or run close together. Fewer units, more people covered, and a plan a city could actually afford.', imgs: ['x/atm-night'] },
     ],
   },
@@ -571,8 +599,8 @@ const PLAYS = {
       ${b.list ? `<ul class="ch-list">${b.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
       ${b.steps ? `<ol class="ch-steps">${b.steps.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}</div>` : '';
     const stats = b.stats ? `<div class="ch-stats">${b.stats.map(([v, t, l]) => `<div style="--v:${v / 100}"><b data-n="${v}">${l || v + '%'}</b><i><s></s></i><span>${t}</span></div>`).join('')}</div>` : '';
-    const cards = b.cards ? `<div class="ch-cards${b.small ? ' small' : ''}${b.text ? ' plain' : ''}">${b.cards.map(([s, h, p]) => `<article>${pic(s, b.fit)}<h4>${h}</h4><p>${p}</p></article>`).join('')}</div>` : '';
-    const imgs = b.imgs ? `<div class="ch-pics n${Math.min(b.imgs.length, 4)}${b.fit === 'paper' ? ' paper' : ''}">${b.imgs.map(s => pic(s, b.fit)).join('')}</div>` : '';
+    const cards = b.cards ? `<div class="ch-cards${b.small ? ' small' : ''}${b.text ? ' plain' : ''}${b.grid ? ' ch-rail g' + b.grid : ''}${b.rows ? ' r' + b.rows : ''}${b.phones ? ' phones' : ''}">${b.cards.map(([s, h, p]) => `<article>${pic(s, b.fit)}<h4>${h}</h4><p>${p}</p></article>`).join('')}</div>${b.grid ? '<p class="swipe-hint" aria-hidden="true">Swipe for more →</p>' : ''}` : '';
+    const imgs = b.imgs ? `<div class="ch-pics n${Math.min(b.imgs.length, 4)}${b.fit === 'paper' ? ' paper' : ''}${b.wide ? ' wide' : ''}">${b.imgs.map(s => pic(s, b.fit)).join('')}</div>` : '';
     const play = b.play ? `<div class="ch-play glass" data-play="${b.play}"></div>` : '';
     const fm = (img, t, m) => `<img src="${img}" alt="" loading="lazy"><span class="film-play" aria-hidden="true"></span><span class="film-meta"><b>${t}</b><small>${m}</small></span>`;
     const film = !b.film ? '' : b.film.href

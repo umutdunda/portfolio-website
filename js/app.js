@@ -362,6 +362,9 @@ inits['flow-kitchen'] = (root) => {
     $$('#pgStage figure').forEach(f => f.classList.toggle('on', +f.dataset.s === s));
     $('#pgRead').innerHTML = `<b>${PG[s][0]}</b>${PG[s][1]}`;
     $('#pgCtl').hidden = s !== 3;
+    const seg = $('#pgSeg'), tab = $(`button[data-s="${s}"]`, seg);
+    const sr = seg.getBoundingClientRect(), tr = tab.getBoundingClientRect();
+    seg.scrollLeft += tr.left + tr.width / 2 - sr.left - sr.width / 2;
   };
   $('#pgSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); b && pgPick(+b.dataset.s); });
   pgPick(0);

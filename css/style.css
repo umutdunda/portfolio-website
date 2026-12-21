@@ -1797,7 +1797,7 @@ a.film .film-play{background:var(--noise),var(--amber)}
 .pg-stage figure{position:absolute;inset:0;margin:0;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .5s var(--lens),transform .7s var(--lens);pointer-events:none}
 .pg-stage figure.on{opacity:1;transform:none;pointer-events:auto}
 .pg-stage figure>img{max-width:100%;max-height:100%;object-fit:contain}
-.pg-stage figure[data-s="0"]{left:50%;right:auto;height:100%;aspect-ratio:672/904;translate:-50% 0}
+.pg-stage figure[data-s="0"]{left:50%;right:auto;height:100%;aspect-ratio:637/848;translate:-50% 0}
 .pg-stage figure[data-s="0"]>img{width:100%;height:100%}
 .pg-stage figure .plug{width:100%}
 .pg-ring{position:absolute;width:11%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--halo);box-shadow:0 0 16px var(--amber),inset 0 0 10px #ff8a2b66;animation:pgPulse 2s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
@@ -1828,7 +1828,7 @@ a.film .film-play{background:var(--noise),var(--amber)}
 .pg-stage figure{inset:6%}
 .pg-stage figure[data-s="0"]{inset:6% auto 6% 50%;height:88%}
 .pg-stage figure[data-s="3"]{inset:0}
-.pg-stage figure>img:not(.p-on):not(.p-off){mix-blend-mode:lighten}
+
 .ch>.xv-case{grid-column:1/-1;width:100%}
 
 .xv-case .xv-fig{justify-self:center;width:min(100%,calc(74svh * .79))}
@@ -1861,3 +1861,29 @@ a.film .film-play{background:var(--noise),var(--amber)}
 @media (max-width:640px){.plugx .pg-intro{display:none}.pg-stage{width:min(100%,calc(33svh * 4 / 3))}.plugx>div:not(.rf)>p.pg-read.rf{min-height:4.6em}}
 
 @media (max-width:640px){.fk-xv .explode{max-width:min(100%,calc(42svh * .817))}}
+
+/* atm-ospher: card grids that become a swipe row on the phone, and readable diagrams */
+.ch-cards.g3,.ch-cards.g3s{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ch-cards.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ch-cards.g3 figure{aspect-ratio:1}
+.ch-cards.r2 figure{aspect-ratio:396/308}
+.ch-cards.phones figure,.ch-cards.phones figure.fit{aspect-ratio:327/668;background:none;border-radius:0;width:min(100%,230px);margin-inline:auto}
+.ch-cards.phones article{text-align:center}
+.ch-cards.phones p{max-width:26ch;margin-inline:auto}
+.ch>.swipe-hint{grid-column:1/-1}
+@media (max-width:640px){
+  .ch-cards.ch-rail{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:68%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .ch-cards.ch-rail::-webkit-scrollbar{display:none}
+  .ch-cards.ch-rail article{scroll-snap-align:start}
+  .ch-cards.ch-rail h4{font-size:16px}
+  .ch-cards.ch-rail p{font-size:14px;line-height:1.4}
+  .ch-cards.r2{grid-template-rows:repeat(2,auto);grid-auto-columns:44%}
+  .ch-cards.phones{grid-auto-columns:46%}
+  .ch>.swipe-hint{margin:-6px 0 0}
+  /* diagrams keep a readable size: slide them sideways */
+  .ch-pics.paper.wide.n1 figure{display:block;overflow-x:auto;padding:10px;max-height:none}
+  .ch-pics.paper.wide.n1 img{width:660px;max-width:none;max-height:none;height:auto}
+}
+.ch-pics.paper.wide figure{background:#fff}
+@media (min-width:641px){.ch-pics.paper.wide.n1 img{max-height:52svh}}
+@media (max-width:640px){.ch-pics.paper.wide::after{content:'Swipe the drawing \2192';display:block;margin-top:8px;font-size:12px;opacity:.6}}
