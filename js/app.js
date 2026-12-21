@@ -57,7 +57,7 @@ const FEATS = [
 /* [name, x%, y%] measured on img/fk-exploded.webp, matched to the labelled slide */
 const PARTS = [['PC splash panel', 20.6, 12.9], ['LED light', 18.8, 4.1], ['Oil filter', 37.5, 19.3], ['SMPS power supply', 29.5, 41], ['Driver motor', 34.9, 48.3], ['Centrifugal fan motor', 61.8, 58.8], ['Air duct', 57.1, 77.2], ['Activated carbon filter', 11.3, 79.4], ['Cable winder', 40, 85.8]];
 const COLORS = [['Darkroom', '#070606', 'ground'], ['Tray', '#110e0d', 'raised surfaces'], ['Paper', '#f1ebe3', 'text'], ['Smoke', '#b9afa6', 'secondary text'],
-  ['Ember', '#e8794a', 'the ✱ only'], ['Tungsten', '#ff8a2b', 'graphs, warm light'], ['Lamp cream', '#ffd2a1', 'buttons, labels'], ['Glass', '#bfe2ff', 'the mark, cool light']];
+  ['Lens blue', '#a9d3f2', 'the ✱ only'], ['Tungsten', '#ff8a2b', 'graphs, warm light'], ['Lamp cream', '#ffd2a1', 'buttons, labels'], ['Glass', '#bfe2ff', 'the mark, cool light']];
 /* the two Biodesign Challenge entries, shown in the same frames as the other work */
 const BDC = [
   { t: 'MantaFlow Filter', d: 'A river filter that runs on the current and hosts bacteria that eat microplastic', tag: '2026', img: 'x/manta-river-b', c: 'manta' },

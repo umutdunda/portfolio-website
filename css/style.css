@@ -5,7 +5,7 @@
 :root{
   color-scheme:dark;
   --bg:#070606; --bg-2:#110e0d; --ink:#f1ebe3; --mute:#b9afa6; --line:#2a2420;
-  --red:#e8794a; --alarm:#f0221b; --amber:#ff8a2b; --halo:#ffd2a1; --glass:#bfe2ff; --teal:#3fe0c5; --green:#59f07a;
+  --red:#a9d3f2; --alarm:#f0221b; --amber:#ff8a2b; --halo:#ffd2a1; --glass:#bfe2ff; --teal:#3fe0c5; --green:#59f07a;
   --display:"Montserrat Alternates",system-ui,sans-serif;
   --body:"Montserrat",system-ui,sans-serif;
   --lens:cubic-bezier(.2,.7,0,1);
