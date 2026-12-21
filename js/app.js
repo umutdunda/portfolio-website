@@ -110,8 +110,7 @@ function route() {
   const h = location.hash.slice(1);
   const anchor = h && !VIEWS.includes(h) ? document.getElementById(h) : null;
   const name = anchor ? anchor.closest('.view').dataset.view : VIEWS.includes(h) ? h : 'home';
-  document.body.classList.remove('menu-open');
-  $('#menuBtn').setAttribute('aria-expanded', 'false');
+  setMenu(false);
   if (current === null || calm) { show(name, anchor); return; }
   if (name === current) { (anchor || document.body).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); return; }
   iris(1, 0, 380, () => { show(name, anchor); setTimeout(() => iris(0, 1, 620, irisOpen), 60); });
@@ -146,10 +145,13 @@ addEventListener('resize', fly);
 document.fonts && document.fonts.ready.then(fly);
 fly(); navState();
 addEventListener('scroll', navState, { passive: true });
-$('#menuBtn').addEventListener('click', () => {
-  const o = document.body.classList.toggle('menu-open');
-  $('#menuBtn').setAttribute('aria-expanded', o); $('#menuBtn').setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
-});
+function setMenu(o) {
+  document.body.classList.toggle('menu-open', o);
+  const b = $('#menuBtn'); b.setAttribute('aria-expanded', o); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+}
+$('#menuBtn').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { setMenu(false); $('#menuBtn').focus(); } });
+phone.addEventListener('change', () => setMenu(false));
 document.addEventListener('click', (e) => { if (e.defaultPrevented) return; const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
 
 /* ============================================================

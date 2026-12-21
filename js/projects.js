@@ -158,7 +158,7 @@ window.CASES = {
         facts: [['DLP', 'Stratasys Origin Two printer'], ['EL 60', 'Ultracur3D flexible resin'], ['30–40%', 'of the weight of a real breast']],
         comp: [['x/valk-section', 0, 0, 50, 1.151, 0], ['x/valk-hero', 46, 12, 54, 1.133, 0]] },
       { k: 'Attachments', h: 'Insert, fasten, secure', p: 'Nine fastening points hold the prosthesis to the strap with small resin buttons, so it stays in place through the day.', steps: ['Insertion: the button goes into its seat', 'Fastening: the strap clips onto it', 'Securement: it locks in place'], imgs: ['x/valk-attach-l'], fit: 'paper' },
-      { k: 'Try it', h: 'What one Valkyrie costs', p: 'Point at a part of the bar to see where the money goes. The scan and the print are most of it.', play: 'cost' },
+      { k: 'Try it', h: 'What one Valkyrie costs', p: 'Run along the bar to see where the money goes. The scan and the print are most of it.', play: 'cost' },
       { k: 'Use cases', h: 'The life you want', p: 'Light and flexible for sport, invisible during everyday tasks, elegant on special occasions. It can be worn with its own strap, without the top strap, or inside the bra you already own.',
         cards: [['x/valk-sketch-a', 'Physical activity', 'Light enough to run, swim and move freely.'], ['x/valk-sketch-b', 'Everyday tasks', 'A natural fit you stop noticing.'], ['x/valk-sketch-c', 'Special occasions', 'Under a dress, with confidence.']], fit: 'paper' },
       { k: 'Ways to wear', h: 'With or without a bra', imgs: ['x/valk-wear-a', 'x/valk-wear-b', 'x/valk-wear-c'], fit: 'paper' },
@@ -493,11 +493,17 @@ const PLAYS = {
     const tot = 228.5, eur = (v) => '€' + (v % 1 ? v.toFixed(2) : v);
     el.innerHTML = `<div class="pl-cost"><div class="cs-bar" role="list">${C.map(([g, it], gi) => it.map(([n, v]) => `<button type="button" role="listitem" class="g${gi}" style="flex:${v}" data-g="${g}" data-n="${n}" data-v="${v}" aria-label="${g}: ${n}, ${eur(v)}"></button>`).join('')).join('')}</div>
       <div class="cs-leg">${C.map(([g, it], gi) => `<span class="g${gi}"><i></i>${g} <b>${eur(it.reduce((a, x) => a + x[1], 0))}</b></span>`).join('')}</div>
-      <div class="cs-sum"><div><small>Cost per unit</small><b>${eur(tot)}</b></div><div><small>Selling price, with a 20% margin</small><b>€274.20</b></div><p class="cs-read" aria-live="polite">Point at a part of the bar.</p></div></div>`;
+      <div class="cs-sum"><div><small>Cost per unit</small><b>${eur(tot)}</b></div><div><small>Selling price, with a 20% margin</small><b>€274.20</b></div><p class="cs-read" aria-live="polite">${matchMedia('(pointer:coarse)').matches ? 'Slide a finger along the bar.' : 'Point at a part of the bar.'}</p></div></div>`;
     const read = el.querySelector('.cs-read');
     const pick = (b) => { el.querySelectorAll('.cs-bar button').forEach(x => x.classList.toggle('hi', x === b)); read.innerHTML = `<b>${b.dataset.g} · ${b.dataset.n}</b> ${eur(+b.dataset.v)}, ${Math.round(b.dataset.v / tot * 100)}% of the cost`; };
     el.addEventListener('pointerover', (e) => { const b = e.target.closest('.cs-bar button'); b && pick(b); });
     el.addEventListener('click', (e) => { const b = e.target.closest('.cs-bar button'); b && pick(b); });
+    // on a phone the thin slices are hard to hit: slide a finger along the bar to read each one
+    const bar = el.querySelector('.cs-bar');
+    bar.style.touchAction = 'pan-y';
+    const slide = (e) => { const r = bar.getBoundingClientRect(); const x = Math.min(r.right - 1, Math.max(r.left + 1, e.clientX)); const b = document.elementFromPoint(x, r.top + r.height / 2); b && b.parentElement === bar && pick(b); };
+    bar.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { slide(e); bar.setPointerCapture(e.pointerId); } });
+    bar.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && bar.hasPointerCapture(e.pointerId)) slide(e); });
   },
   tinker(el) {
     const T = [
