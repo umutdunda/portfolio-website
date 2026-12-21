@@ -1765,3 +1765,99 @@ a.film .film-play{background:var(--noise),var(--amber)}
   .pl-atm{grid-template-columns:minmax(0,1fr) 80px}
   .facts3 b{font-size:20px}
 }
+/* ---------- exploded views with numbered pins ---------- */
+.xv-fig{position:relative}
+.xv-fig img{display:block;width:100%;height:auto}
+.explode .xv-fig{transform:scale(.92);transition:transform 1.6s var(--lens)}
+.explode.in .xv-fig,.explode .xv-fig img{transform:none}
+.xv-pins{position:absolute;inset:0;pointer-events:none}
+.xv-pin{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;pointer-events:auto;display:grid;place-items:center;background:#0b0908e0;border:1.5px solid var(--red);color:#fff;font:700 12px/1 var(--display);box-shadow:0 0 0 3px #0005,0 4px 12px #0008;cursor:pointer;transition:transform .35s var(--lens),background .3s,opacity .3s,border-color .3s}
+.xv-pin::before{content:"";position:absolute;inset:-8px;border-radius:50%}
+.xv-pin:hover,.xv-pin.on{background:var(--red);border-color:#fff;transform:scale(1.2)}
+.xv-pin:focus-visible{outline:2px solid var(--halo);outline-offset:3px}
+.xv.has-on .xv-pin:not(.on){opacity:.3}
+.xv-tag{position:absolute;z-index:3;transform:translate(24px,-50%);pointer-events:none;opacity:0;white-space:nowrap;background:var(--halo);color:var(--on-warm);font:700 13px/1 var(--display);padding:7px 11px;border-radius:99px;box-shadow:0 6px 18px #000a;transition:opacity .25s}
+.xv-tag.flip{transform:translate(calc(-100% - 24px),-50%)}
+.xv.has-on .xv-tag{opacity:1}
+.xv-list{list-style:none;padding:0;margin:20px 0 0}
+.xv-list li{break-inside:avoid;border-bottom:1px solid var(--line)}
+.parts.xv-list li{padding:0;display:block}
+.xv-list button{display:flex;align-items:baseline;gap:10px;width:100%;padding:10px 0;text-align:left;font:500 15px var(--display);color:var(--ink);cursor:pointer;transition:color .3s,opacity .3s,transform .35s var(--lens)}
+.xv-list button b{color:var(--red);font-weight:600;min-width:1.6em}
+.xv-list button:hover,.xv-list button.on{color:var(--halo)}
+.xv-list button.on{transform:translateX(4px)}
+.xv-list button.on b{color:var(--halo)}
+.xv.has-on .xv-list button:not(.on){opacity:.45}
+.xv-case{display:grid;grid-template-columns:minmax(0,5fr) minmax(200px,2fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:24px}
+.xv-case .xv-fig{border-radius:var(--r-m);overflow:hidden;background:#000}
+.xv-case .xv-list{margin:0}
+
+/* ---------- modular plug system, four steps ---------- */
+.pg-stage{position:relative;aspect-ratio:4/3;width:100%;max-width:640px;margin:auto}
+.pg-stage figure{position:absolute;inset:0;margin:0;display:grid;place-items:center;opacity:0;transform:scale(.96);transition:opacity .5s var(--lens),transform .7s var(--lens);pointer-events:none}
+.pg-stage figure.on{opacity:1;transform:none;pointer-events:auto}
+.pg-stage figure>img{max-width:100%;max-height:100%;object-fit:contain}
+.pg-stage figure[data-s="0"]{left:50%;right:auto;height:100%;aspect-ratio:672/904;translate:-50% 0}
+.pg-stage figure[data-s="0"]>img{width:100%;height:100%}
+.pg-stage figure .plug{width:100%}
+.pg-ring{position:absolute;width:11%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px solid var(--halo);box-shadow:0 0 16px var(--amber),inset 0 0 10px #ff8a2b66;animation:pgPulse 2s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+@keyframes pgPulse{0%,100%{scale:1;opacity:.95}50%{scale:1.45;opacity:.25}}
+.pg-seg{margin:6px 0 14px}
+.pg-read{min-height:5.2em;margin:0 0 14px;color:var(--ink-2);max-width:46ch}
+.pg-read b{display:block;color:var(--ink);font:700 17px var(--display);margin-bottom:4px}
+.pg-ctl[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.pg-ring{animation:none}}
+
+@media (max-width:900px){
+  .xv-case{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  .xv-pin{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:11px}
+  .xv-tag{font-size:12px;padding:6px 9px;transform:translate(18px,-50%)}
+  .xv-tag.flip{transform:translate(calc(-100% - 18px),-50%)}
+  .xv-list{columns:2;column-gap:14px;margin-top:12px}
+  .xv-list button{font-size:13px;padding:8px 0;gap:6px}
+  /* Flow Kitchen: heading, picture, then the list right under it */
+  .fk-xv{display:flex;flex-direction:column;gap:10px}
+  .fk-xv .xv-side{display:contents}
+  .fk-xv .horizon{order:0}.fk-xv .xv-side>p{order:1;margin:0}.fk-xv .explode{order:2}.fk-xv .xv-list{order:3;margin-top:0}
+  .xv-case{gap:10px;margin-top:14px}
+  .pg-stage{width:min(100%,calc(40svh * 4 / 3))}
+  .pg-read{min-height:6.6em;font-size:15px;margin-bottom:10px}
+}.pg-stage{background:radial-gradient(ellipse at 50% 45%,#16110f,#000 70%);border-radius:var(--r-l);overflow:hidden;box-shadow:inset 0 0 0 1px #ffffff12,0 30px 60px #0008}
+.pg-stage figure{inset:6%}
+.pg-stage figure[data-s="0"]{inset:6% auto 6% 50%;height:88%}
+.pg-stage figure[data-s="3"]{inset:0}
+.pg-stage figure>img:not(.p-on):not(.p-off){mix-blend-mode:lighten}
+.ch>.xv-case{grid-column:1/-1;width:100%}
+
+.xv-case .xv-fig{justify-self:center;width:min(100%,calc(74svh * .79))}
+@media (max-width:640px){.xv-case .xv-fig{width:min(100%,calc(50svh * .79))}}
+
+.xv-tag,.xv-tag.flip{transform:none}
+.xv-list button{white-space:normal;line-height:1.3}
+@media (max-width:640px){.xv-tag,.xv-tag.flip{transform:none}}
+.hint-touch{display:none}
+@media (hover:none){.hint-fine{display:none}.hint-touch{display:inline}}
+@media (max-width:640px){
+  .fk-xv{align-items:stretch}
+  .fk-xv .explode{align-self:center;max-width:min(100%,calc(44svh * .705))}
+  .fk-xv .xv-list button{padding:6px 0}
+  .plugx{display:flex;flex-direction:column;gap:10px}
+  .plugx>div:not(.rf){display:contents}
+  .plugx .horizon{order:0}.plugx>div:not(.rf)>p.rf{order:1;margin:0}
+  .plugx>.rf{order:2;width:100%}
+  .plugx .pg-seg{order:3;margin:2px 0 0}.plugx .pg-read{order:4;margin:0;min-height:5.6em}.plugx .pg-ctl{order:5}
+  .plugx .pg-ctl .toggle{min-height:44px}
+  .pg-stage{width:min(100%,calc(34svh * 4 / 3))}
+}@media (max-width:640px){
+  .plugx>div:not(.rf)>p.rf{order:initial}
+  .plugx .pg-intro{order:1;margin:0}
+  .plugx .pg-read{order:4}
+  .fk-xv .explode{max-width:min(100%,calc(46svh * .817))}
+}
+@media (max-width:640px){.plugx>div:not(.rf)>p.pg-intro.rf{order:1}.plugx>div:not(.rf)>p.pg-read.rf{order:4}}
+
+@media (max-width:640px){.plugx .pg-intro{display:none}.pg-stage{width:min(100%,calc(33svh * 4 / 3))}.plugx>div:not(.rf)>p.pg-read.rf{min-height:4.6em}}
+
+@media (max-width:640px){.fk-xv .explode{max-width:min(100%,calc(42svh * .817))}}

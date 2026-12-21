@@ -56,7 +56,7 @@ window.CASES = {
         ['x/cat-toy', 'Ball with a rope', 'Because cats need to play too.']], fit: 'contain', small: true },
       { k: 'Configurations', h: 'One cat or a whole colony', p: 'Start with a small shelter for a few cats and grow it into a multi-level home for a big colony. Units connect, stack and turn without redesigning anything, so a neighbourhood can start small and add pieces over time.', imgs: ['x/cat-configs'] },
       { k: 'Monitoring unit', h: 'Counting without disturbing', p: 'A low-cost ESP32-CAM with a PIR motion sensor takes a picture when something moves and stores it. A small solar panel powers it, so it works off-grid and needs little care. Anyone can build one.',
-        list: ['Casing', 'Gasket', 'ESP32-CAM', 'ESP32 module', 'Stand', 'PIR sensor', 'Solar power manager', 'Cover'], imgs: ['x/cat-box', 'x/cat-exploded'], fit: 'contain' },
+        xv: ['x/cat-exploded', 'Exploded view of the solar camera unit', [['Cover', 71.6, 21.4], ['Gasket', 76.1, 44.7], ['Solar power manager', 48.8, 49.9], ['ESP32 module', 52.2, 61], ['ESP32-CAM', 47.1, 66.3], ['PIR sensor', 33.9, 65.3], ['Casing', 18.2, 74], ['Stand', 62, 86.9]]], imgs: ['x/cat-box'], fit: 'contain' },
       { k: 'Data', h: 'What we do with the pictures', p: 'Python scripts with TensorFlow and YOLO sort the images: is it a cat? When does it come, and how often? The counts show how the colony uses the shelter, and the images can go to GBIF, the Global Biodiversity Information Facility, for wider research.', play: 'catdata' },
       { k: 'Prototype', h: 'Built at full size', p: 'Two units at full size, with the printed connectors and the solar camera on the roof.', imgs: ['x/cat-proto-a', 'x/cat-proto-b', 'x/cat-proto-c'] },
     ],
@@ -584,7 +584,8 @@ const PLAYS = {
       const facts = b.facts ? `<div class="case-facts ch-row">${b.facts.map(([x, t]) => `<div><b>${x}</b><span>${t}</span></div>`).join('')}</div>` : '';
       return `<section class="ch ch-split"><div class="ch-side">${head}${text}</div>${comp(b.comp)}${facts}${stats}${cards}</section>`;
     }
-    return `<section class="ch${b.play ? ' ch-try' : ''}">${head}${text}${quotes}${vs}${stats}${play}${film}${cards}${imgs}</section>`;
+    const xv = b.xv ? xview(src(b.xv[0]), b.xv[1], b.xv[2]) : '';
+    return `<section class="ch${b.play ? ' ch-try' : ''}">${head}${text}${xv}${quotes}${vs}${stats}${play}${film}${cards}${imgs}</section>`;
   };
   window.openCase = (k) => {
     const c = CASES[k]; if (!c) return;
@@ -669,4 +670,44 @@ const PLAYS = {
   document.addEventListener('click', (e) => { const a = e.target.closest('a[data-case]:not(.frame)'); if (a && CASES[a.dataset.case]) { e.preventDefault(); openCase(a.dataset.case); } });
   const fromHash = () => { const m = location.hash.match(/^#case-(\w+)/); if (m && CASES[m[1]]) openCase(m[1]); };
   addEventListener('load', () => setTimeout(fromHash, 300));
+})();
+
+/* ---------- exploded views: numbered pins on the picture, linked to the list of parts ----------
+   parts: [[name, x%, y%], ...] measured on the picture. Pointing at a name lights its pin and
+   names it on the picture; pointing at (or tapping) a pin lights its name in the list. */
+window.xvPins = (parts) => parts.map(([n, x, y], i) =>
+  `<button type="button" class="xv-pin" data-i="${i}" style="left:${x}%;top:${y}%" aria-label="${i + 1}: ${n}"><span>${i + 1}</span></button>`).join('')
+  + '<span class="xv-tag" aria-hidden="true"></span>';
+window.xvList = (parts) => parts.map(([n], i) =>
+  `<li><button type="button" data-i="${i}"><b>${String(i + 1).padStart(2, '0')}</b><span>${n}</span></button></li>`).join('');
+window.xview = (img, alt, parts) => `<div class="xv xv-case"><div class="xv-fig"><img src="${img}" alt="${alt}" loading="lazy"><div class="xv-pins">${xvPins(parts)}</div></div><ol class="xv-list">${xvList(parts)}</ol></div>`;
+(function () {
+  const set = (root, i, stick) => {
+    if (!root) return;
+    if (!stick && root.dataset.stick) return;
+    if (stick) { if (root.dataset.on === String(i) && root.dataset.stick) { i = null; stick = false; } root.dataset.stick = stick ? '1' : ''; }
+    root.querySelectorAll('[data-i]').forEach(b => b.classList.toggle('on', i !== null && b.dataset.i === String(i)));
+    root.classList.toggle('has-on', i !== null);
+    if (i === null) { delete root.dataset.on; return; }
+    root.dataset.on = i;
+    const pin = root.querySelector(`.xv-pin[data-i="${i}"]`), tag = root.querySelector('.xv-tag');
+    if (pin && tag) {
+      tag.textContent = (pin.getAttribute('aria-label') || '').replace(/^\d+: /, '');
+      // beside the pin where there is room, otherwise above it, always inside the picture
+      const fig = pin.parentElement.getBoundingClientRect(), W = fig.width, H = fig.height;
+      const X = parseFloat(pin.style.left) / 100 * W, Y = parseFloat(pin.style.top) / 100 * H;
+      const w = tag.offsetWidth, h = tag.offsetHeight, gap = pin.offsetWidth / 2 + 8;
+      let L, T = Y - h / 2;
+      if (X + gap + w <= W - 4) L = X + gap;
+      else if (X - gap - w >= 4) L = X - gap - w;
+      else { L = Math.min(Math.max(X - w / 2, 4), W - w - 4); T = Y - gap - h; if (T < 4) T = Y + gap; }
+      tag.style.left = L + 'px'; tag.style.top = Math.min(Math.max(T, 4), H - h - 4) + 'px';
+    }
+  };
+  const hit = (e) => { const b = e.target.closest && e.target.closest('.xv [data-i]'); return b ? [b.closest('.xv'), +b.dataset.i] : null; };
+  const fine = matchMedia('(hover:hover)');
+  document.addEventListener('pointerover', (e) => { if (!fine.matches) return; const h = hit(e); h && set(h[0], h[1]); });
+  document.addEventListener('pointerout', (e) => { if (!fine.matches) return; const r = e.target.closest && e.target.closest('.xv'); if (r && !r.contains(e.relatedTarget)) set(r, null); });
+  document.addEventListener('focusin', (e) => { const h = hit(e); h && set(h[0], h[1]); });
+  document.addEventListener('click', (e) => { const h = hit(e); h && set(h[0], h[1], true); });
 })();

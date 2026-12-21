@@ -54,7 +54,8 @@ const FEATS = [
   { t: 'Power', s: 'plug rail', img: 'fk-d-power', x: 56, y: 30, p: 'A cable winder and a modular plug rail bring power to every appliance on board.' },
   { t: 'Storage', s: 'modular drawers', img: 'fk-d-storage', x: 63, y: 68, p: 'Drawers and trays click onto rails and can be rearranged for each owner.' },
 ];
-const PARTS = ['PC splash panel', 'LED light', 'Oil filter', 'SMPS power supply', 'Driver motor', 'Centrifugal fan motor', 'Air duct', 'Activated carbon filter', 'Cable winder'];
+/* [name, x%, y%] measured on img/fk-exploded.webp, matched to the labelled slide */
+const PARTS = [['PC splash panel', 20.6, 12.9], ['LED light', 18.8, 4.1], ['Oil filter', 37.5, 19.3], ['SMPS power supply', 29.5, 41], ['Driver motor', 34.9, 48.3], ['Centrifugal fan motor', 61.8, 58.8], ['Air duct', 57.1, 77.2], ['Activated carbon filter', 11.3, 79.4], ['Cable winder', 40, 85.8]];
 const COLORS = [['Darkroom', '#070606', 'ground'], ['Tray', '#110e0d', 'raised surfaces'], ['Paper', '#f1ebe3', 'text'], ['Smoke', '#9a918a', 'secondary text'],
   ['Ember', '#f0221b', '✱, lines, active'], ['Tungsten', '#ff8a2b', 'numbers, warm light'], ['Halation', '#ffd2a1', 'glow, hints'], ['Glass', '#bfe2ff', 'the mark, cool light']];
 const TOOLCARDS = [
@@ -347,7 +348,23 @@ inits['flow-kitchen'] = (root) => {
     $('span', b).textContent = on ? 'Fan running · turn it off' : 'Turn the fan on';
   });
 
-  $('#parts').innerHTML = PARTS.map((p, i) => `<li><b>${String(i + 1).padStart(2, '0')}</b>${p}</li>`).join('');
+  $('#parts').innerHTML = xvList(PARTS);
+  $('#fkPins').innerHTML = xvPins(PARTS);
+
+  /* modular plug system: four steps, one picture each; the last one is the light-ring toggle */
+  const PG = [
+    ['Where', 'Round sockets sit where you need power: one at the edge of the worktop, one inside the cabinet.'],
+    ['Rail', 'The sockets sit side by side in a rail, so each appliance has its own place to plug in.'],
+    ['Inside', 'Cut through, the plug sits flush in its socket housing, with the contacts hidden inside.'],
+    ['Light ring', 'A light ring on each plug shows its state at a glance. Try it.']];
+  const pgPick = (s) => {
+    $$('#pgSeg button').forEach(b => { const on = +b.dataset.s === s; b.setAttribute('aria-selected', on); b.setAttribute('aria-pressed', on); });
+    $$('#pgStage figure').forEach(f => f.classList.toggle('on', +f.dataset.s === s));
+    $('#pgRead').innerHTML = `<b>${PG[s][0]}</b>${PG[s][1]}`;
+    $('#pgCtl').hidden = s !== 3;
+  };
+  $('#pgSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); b && pgPick(+b.dataset.s); });
+  pgPick(0);
 
   $('#plugBtn').addEventListener('click', (e) => {
     const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true';

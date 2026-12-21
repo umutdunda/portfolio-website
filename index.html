@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261221b">
+<link rel="stylesheet" href="css/style.css?v=20261221c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -406,32 +406,45 @@
   </div>
 
   <div class="wrap sec">
-    <div class="split">
-      <div>
+    <div class="split xv fk-xv" id="fkXv">
+      <div class="xv-side">
         <h2 class="horizon rf">Inside</h2>
-        <p class="rf mute">Nine parts, one airflow path.</p>
-        <ol class="parts" id="parts"></ol>
+        <p class="rf mute">Nine parts, one airflow path. <span class="hint-fine">Point at a name or a number to find the part.</span><span class="hint-touch">Tap a name or a number.</span></p>
+        <ol class="parts xv-list" id="parts"></ol>
       </div>
-      <div class="explode rf"><img src="img/fk-exploded.webp" alt="Exploded view of the ventilation and power components" data-tool="loupe"></div>
+      <div class="explode rf"><div class="xv-fig"><img src="img/fk-exploded.webp" alt="Exploded view of the ventilation and power components"><div class="xv-pins" id="fkPins"></div></div></div>
     </div>
   </div>
 
   <div class="wrap sec">
-    <div class="split rev">
+    <div class="split rev plugx">
       <div class="rf">
-        <div class="plug" id="plug">
-          <div class="glow"></div>
-          <img class="p-off" src="img/fk-plug-off.webp" alt="Modular plug with orange ring">
-          <img class="p-on" src="img/fk-plug-on.webp" alt="Modular plug with green ring">
+        <div class="pg-stage" id="pgStage">
+          <figure class="on" data-s="0"><img src="img/fk-plug-cart.webp" alt="Flow Kitchen unit with a socket on the worktop and one inside the cabinet" loading="lazy"><i class="pg-ring" style="left:60.5%;top:11.1%"></i><i class="pg-ring" style="left:58.6%;top:32.8%"></i></figure>
+          <figure data-s="1"><img src="img/fk-plug-strip.webp" alt="A rail with three round sockets" loading="lazy"></figure>
+          <figure data-s="2"><img src="img/fk-plug-unit.webp" alt="Cut through a plug seated in its socket, showing the contacts" loading="lazy"></figure>
+          <figure data-s="3"><div class="plug" id="plug">
+            <div class="glow"></div>
+            <img class="p-off" src="img/fk-plug-off.webp" alt="Modular plug with orange ring">
+            <img class="p-on" src="img/fk-plug-on.webp" alt="Modular plug with green ring">
+          </div></figure>
         </div>
       </div>
       <div>
         <h2 class="horizon rf"><span class="star">✱</span>Modular plug system</h2>
-        <p class="rf">Appliances click into a rail of round sockets on the unit. A light ring around each plug shows its state at a glance.</p>
-        <button class="toggle rf" id="plugBtn" aria-pressed="false"><i></i><span>Plug it in</span></button>
-        <p class="state rf" id="plugState"><i></i><span>Orange: connected, standing by</span></p>
-      </div>
-    </div>
+        <p class="rf pg-intro">Every appliance on the unit runs from one system of round plugs and sockets. Go through it in four steps.</p>
+        <div class="seg pg-seg rf" id="pgSeg" role="tablist" aria-label="Plug system steps">
+          <button type="button" role="tab" aria-selected="true" aria-pressed="true" data-s="0">1 Where</button>
+          <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-s="1">2 Rail</button>
+          <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-s="2">3 Inside</button>
+          <button type="button" role="tab" aria-selected="false" aria-pressed="false" data-s="3">4 Light ring</button>
+        </div>
+        <p class="pg-read rf" id="pgRead" aria-live="polite"></p>
+        <div class="pg-ctl" id="pgCtl" hidden>
+          <button class="toggle" id="plugBtn" aria-pressed="false"><i></i><span>Plug it in</span></button>
+          <p class="state" id="plugState"><i></i><span>Orange: connected, standing by</span></p>
+        </div>
+      </div>    </div>
   </div>
 
   <div class="wrap sec">
@@ -598,12 +611,12 @@
 </main>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/film.js?v=20261221b"></script>
-<script src="js/lens.js?v=20261221b"></script>
-<script src="js/tool.js?v=20261221b"></script>
-<script src="js/research.js?v=20261221b"></script>
-<script src="js/projects.js?v=20261221b"></script>
-<script src="js/app.js?v=20261221b"></script>
-<script src="js/kitchen-app.js?v=20261221b"></script>
+<script src="js/film.js?v=20261221c"></script>
+<script src="js/lens.js?v=20261221c"></script>
+<script src="js/tool.js?v=20261221c"></script>
+<script src="js/research.js?v=20261221c"></script>
+<script src="js/projects.js?v=20261221c"></script>
+<script src="js/app.js?v=20261221c"></script>
+<script src="js/kitchen-app.js?v=20261221c"></script>
 </body>
 </html>
