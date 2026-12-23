@@ -429,13 +429,14 @@ const PLAYS = {
   },
   build(el) {
     // the three units from the booklet's assembly pages; step pictures are the booklet's line drawings
+    // o = drawing order: the booklet numbers drawings 2 and 3 of the feeding unit the wrong way round (roof before lid)
     const U = [
-      { k: 'feed', n: 'Feeding unit', photo: 'x/cat-u2', parts: [[18, 'square panels', 'sq'], [8, 'triangles', 'tr'], [20, 'connectors', 'cn']],
-        s: ['Four connectors and the first panels make a shallow bowl, the base of the unit.', 'The walls close around it. The monitoring box goes in at the side, the lid on top.', 'The roof ring is built the same way and dropped on top.', 'A square lid closes the top, and the feeding unit is ready.'] },
+      { k: 'feed', n: 'Feeding unit', photo: 'x/cat-u2', o: [1, 3, 2, 4], parts: [[18, 'square panels', 'sq'], [8, 'triangles', 'tr'], [20, 'connectors', 'cn']],
+        s: ['Connectors with four screws each join the first panels into a shallow bowl, the base of the unit.', 'The walls go up, the floor panel drops in, and the roof is lowered on top.', 'The monitoring box goes in at the side, and the square lid comes down on the roof.', 'With the lid in place, the feeding unit is ready.'] },
       { k: 'sleep', n: 'Sleeping unit', photo: 'x/cat-u1', parts: [[18, 'square panels', 'sq'], [8, 'triangles', 'tr'], [20, 'connectors', 'cn']],
-        s: ['It starts like the feeding unit: four connectors and the first panels make a shallow bowl.', 'A ring of walls goes up, and the floor panel drops in.', 'The top half is built on its own and lowered onto the walls.', 'Closed all round: a dry, rounded room to sleep in.'] },
+        s: ['It starts like the feeding unit: connectors with four screws each join the first panels into a shallow bowl.', 'A ring of walls goes up, and the floor panel drops in.', 'The top half is built on its own and lowered onto the walls.', 'Closed all round: a dry, rounded room to sleep in.'] },
       { k: 'bridge', n: 'Bridge', photo: 'x/cat-u3', parts: [[8, 'square panels', 'sq'], [12, 'connectors', 'cn']],
-        s: ['Five connectors hold the first square frame together.', 'A second frame stands up next to it.', 'Two boxes slide together into one tunnel.', 'The finished bridge links two units, so cats can cross and play.'] },
+        s: ['Connectors with five screws each hold the first panels together.', 'A second wall goes up on the other side.', 'Two boxes slide together into one tunnel.', 'The finished bridge links two units, so cats can cross and play.'] },
     ];
     const ico = { sq: '<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1.5"/></svg>', tr: '<svg viewBox="0 0 20 20"><path d="M10 3 17.5 16.5h-15z"/></svg>', cn: '<svg viewBox="0 0 20 20"><path d="M10 2.5 16.5 6.2v7.6L10 17.5 3.5 13.8V6.2z"/><circle cx="10" cy="10" r="2.2"/></svg>' };
     el.innerHTML = `<div class="pl-build">
@@ -452,7 +453,7 @@ const PLAYS = {
     const show = (i) => {
       st = i; const x = U[u], done = i === 4;
       el.querySelectorAll('.bd-steps button').forEach((b, j) => { b.setAttribute('aria-pressed', j === i); b.classList.toggle('past', j < i); });
-      const img = done ? `<img src="img/${x.photo}.webp" alt="The finished ${x.n.toLowerCase()}" class="photo">` : `<img src="img/x/cat-${x.k}-s${i + 1}.webp" alt="${x.n}, assembly step ${i + 1}">`;
+      const img = done ? `<img src="img/${x.photo}.webp" alt="The finished ${x.n.toLowerCase()}" class="photo">` : `<img src="img/x/cat-${x.k}-s${(x.o || [1, 2, 3, 4])[i]}.webp" alt="${x.n}, assembly step ${i + 1}">`;
       paper.insertAdjacentHTML('beforeend', `<div class="bd-pg">${img}</div>`);
       const pgs = paper.querySelectorAll('.bd-pg'); pgs.forEach((p, j) => j < pgs.length - 1 && (p.classList.add('out'), setTimeout(() => p.remove(), 600)));
       requestAnimationFrame(() => requestAnimationFrame(() => pgs[pgs.length - 1].classList.add('on')));
@@ -467,7 +468,7 @@ const PLAYS = {
       stop(); u = i; const x = U[i];
       el.querySelectorAll('.bd-units button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.u === i));
       el.querySelector('.bd-parts').innerHTML = x.parts.map(([c, l, s], j) => `<li style="--d:${j * 90}ms">${ico[s]}<b>×${c}</b><span>${l}</span></li>`).join('');
-      el.querySelector('.bd-steps').innerHTML = [1, 2, 3, 4, 5].map(j => `<li><button type="button" data-s="${j - 1}" aria-label="${j === 5 ? 'Finished unit' : 'Step ' + j}"><img src="img/${j === 5 ? x.photo : `x/cat-${x.k}-s${j}`}.webp" alt=""${j === 5 ? ' class="ph"' : ''}><b>${j === 5 ? '✓' : j}</b></button></li>`).join('');
+      el.querySelector('.bd-steps').innerHTML = [1, 2, 3, 4, 5].map(j => `<li><button type="button" data-s="${j - 1}" aria-label="${j === 5 ? 'Finished unit' : 'Step ' + j}"><img src="img/${j === 5 ? x.photo : `x/cat-${x.k}-s${(x.o || [1, 2, 3, 4])[j - 1]}`}.webp" alt=""${j === 5 ? ' class="ph"' : ''}><b>${j === 5 ? '✓' : j}</b></button></li>`).join('');
       show(0);
     };
     setU(0);
