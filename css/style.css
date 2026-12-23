@@ -12,7 +12,7 @@
   --pad:clamp(16px,4vw,56px);
   --max:1240px;
   /* one left and right edge for everything that is not inside .wrap */
-  --edge:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));
+  --edge:max(var(--pad),calc((var(--cw,100vw) - var(--max)) / 2 + var(--pad)));
   --ink-2:#e4dcd3; --on-warm:#1a0d05; --edge-ln:#ffffff2e; --warm-ln:linear-gradient(90deg,#ff9a45,#ffd2a1); --surface:#0d0a09;
   --r-s:8px; --r-m:12px; --r-l:18px;
 }
@@ -196,8 +196,10 @@ kbd{font:600 13px var(--body);padding:2px 6px;border-radius:5px;border:1px solid
 .frame h3{font-size:22px;display:flex;gap:.3em;margin-top:2px}
 .frame h3::before{content:"✱";color:var(--red)}
 .frame.wide h3{font-size:clamp(28px,4vw,48px)}
+.frames.filtered .frame.wide h3{font-size:22px}
+@media (max-width:520px){.frame.wide h3{font-size:22px}}
 .frame p{margin:4px 0 0;font-size:15px;color:var(--ink-2)}
-.frame .no{position:absolute;top:10px;left:12px;font:600 13px var(--body);color:var(--halo);text-shadow:0 0 8px #ff8a2b99;z-index:1}
+.frame .no{position:absolute;top:16px;left:12px;font:600 13px var(--body);color:var(--halo);text-shadow:0 0 8px #ff8a2b99;z-index:1}
 .frame .tag{position:absolute;top:10px;right:10px;z-index:1;font:500 13px var(--body);padding:6px 10px;border-radius:99px;background:#000c;color:var(--mute)}
 .frame.open .tag{background:#0b0908c9;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff26}
 .frame[hidden]{display:none}
@@ -1957,3 +1959,80 @@ a.film .film-play{background:var(--noise),var(--amber)}
 @keyframes ghostR{0%{opacity:0;transform:translateX(.04em) rotate(0)}18%{opacity:.75;transform:translateX(.05em) rotate(-30deg)}100%{opacity:0;transform:translateX(.03em) rotate(-8deg)}}
 @keyframes ghostG{0%{opacity:0;transform:translateX(-.04em) rotate(0)}18%{opacity:.6;transform:translateX(-.05em) rotate(-18deg)}100%{opacity:0;transform:translateX(-.03em) rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){.foot-row .say span::before,.foot-row .say span::after{animation:none!important}}
+/* ---- alignment pass, 23 Dec 2026 ---- */
+/* one scrollbar while a project is open */
+html:has(body.case-open){overflow:hidden}
+/* the "More work" row starts under its heading inside a project too */
+.case .mrail{padding-inline:max(var(--pad),calc((100% - 1180px) / 2 + var(--pad)));scroll-padding-inline:var(--pad)}
+.mtx{align-content:start}
+/* cards that are buttons hold running text, so it has to wrap */
+.tool-card,.color{white-space:normal}
+.tool-card span,.color div span{overflow-wrap:anywhere}
+.color div{align-content:start}
+.motif{justify-content:flex-start}
+.motif>:first-child{flex:none}
+.motif>:last-child{margin-top:auto}
+@media (min-width:1100px){
+  .colors{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .motifs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .motif{display:grid;grid-template-rows:76px 1fr;align-items:start}
+  .motif>:last-child{margin-top:0}
+}
+.principles h4{line-height:24px}
+/* after hours: even rows, no holes */
+.play{columns:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pic{margin:0}
+.pic img{aspect-ratio:1;object-fit:cover}
+@media (max-width:1000px){.play{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.play{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pic{margin:0}}
+/* project end: team on the left, buttons on the right */
+.case-end .case-team{max-width:none}
+@media (min-width:901px){
+  .case-end .case-team{flex:1 1 0}
+  .ch-pics.n3:not(.paper){grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+  .ch-pics.n3:not(.paper) figure:first-child{grid-row:1/3;aspect-ratio:auto}
+  .ch-pics.n4:has(figure:nth-child(6):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ch-pics.n4:has(figure:nth-child(6):last-child) figure{aspect-ratio:1}
+  .ex-cmp,.xv-case .xv-fig{justify-self:start}
+}
+.ch-t .case-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+@media (min-width:901px){.ch-t .case-facts div{padding:16px;align-content:start}.ch-t .case-facts b{font-size:26px;white-space:nowrap}}
+/* the asterisk never drops to a line of its own */
+.nb{white-space:nowrap;font-weight:inherit}
+@media (max-width:520px){
+  .color:last-child{grid-column:1/-1}
+  /* film titles sit under the picture, clear of the lettering in it */
+  .film{aspect-ratio:auto;background:var(--surface)}
+  .film img{height:auto;aspect-ratio:16/9}
+  .film::after{display:none}
+  .film-play{top:0;margin-top:calc(28.125% - 36px)}
+  .film-meta{position:static;padding:12px 16px 14px}
+}
+.color{display:grid;align-content:start}
+.era button,.facts3>div{align-content:start}
+.rates .rate{align-content:start}
+@media (min-width:901px){.ch-pics.n3:not(.paper) figure:first-child img{position:absolute;inset:0}}
+/* where students come from: two columns of rows, each row name | bar | number */
+@media (min-width:1000px){
+  #origin>.bar{grid-column:auto;grid-template-columns:104px minmax(0,1fr) 56px;column-gap:14px}
+  #origin.regions>.bar{grid-template-columns:minmax(0,190px) minmax(0,1fr) 64px}
+}
+.bar .bv{text-align:right}
+/* tablet widths: no card left alone on a row */
+@media (min-width:901px) and (max-width:1099px){
+  .principles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .colors{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  .tools{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ch-cards.small:has(article:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (min-width:521px) and (max-width:900px){
+  .colors{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .color:last-child{grid-column:span 2}
+  .ch-cards.plain:has(article:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .demos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:521px) and (max-width:1099px){
+  .motifs{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .motif{grid-column:span 2}
+  .motif:nth-child(n+4){grid-column:span 3}
+}

@@ -96,6 +96,9 @@ function softCut(fn) {
 window.softCut = softCut;
 
 /* ---------------- router ---------------- */
+/* page width without the scrollbar, so the logo and hero line up with the columns below */
+const setCW = () => { if (!document.body.classList.contains('case-open')) document.documentElement.style.setProperty('--cw', document.documentElement.clientWidth + 'px'); };
+setCW(); ['resize', 'load', 'hashchange'].forEach(t => addEventListener(t, setCW)); new ResizeObserver(setCW).observe(document.body);
 const VIEWS = ['home', 'about', 'contact', 'flow-kitchen', 'design-language'];
 const inits = {}, onShow = {}, onHide = {}, phone = matchMedia('(max-width:760px)');
 let current = null;

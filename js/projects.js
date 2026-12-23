@@ -420,7 +420,7 @@ const PLAYS = {
     // daily cat detections from the test week in the booklet's chart
     const D = [['1 Apr', 8], ['2 Apr', 7], ['3 Apr', 8], ['4 Apr', 6], ['5 Apr', 7]], tot = D.reduce((a, d) => a + d[1], 0);
     el.innerHTML = `<div class="pl-cat"><div class="cd-bars" role="list">${D.map(([d, n], i) => `<button type="button" role="listitem" data-i="${i}" style="--h:${n / 10};--d:${i * 90}ms" aria-label="${d}: ${n} cat visits"><i></i><b>${n}</b><small>${d}</small></button>`).join('')}</div>
-      <div class="cd-side"><b class="cd-n">${tot}</b><span>cat visits in five days, found by the camera and sorted by YOLO</span><p class="cd-read" aria-live="polite">Point at a day.</p></div></div>`;
+      <div class="cd-side"><b class="cd-n">${tot}</b><span>cat visits in five days, found by the camera and sorted by YOLO</span><p class="cd-read" aria-live="polite">Point at a day, or tap it.</p></div></div>`;
     const read = el.querySelector('.cd-read');
     const pick = (b) => { el.querySelectorAll('.cd-bars button').forEach(x => x.classList.toggle('hi', x === b)); const [d, n] = D[+b.dataset.i]; read.innerHTML = `<b>${d}</b> · ${n} visits, about one every ${Math.round(24 / n)} hours`; };
     el.addEventListener('pointerover', (e) => { const b = e.target.closest('.cd-bars button'); b && pick(b); });
