@@ -66,7 +66,7 @@ const BDC = [
 const TOOLCARDS = [
   ['hand', 'Hand', '1', 'The default. Over a link it closes in, over the cover it moves the lens, over a sample it becomes a raking light.'],
   ['loupe', 'Loupe', '2', 'Magnifies any picture on the site, 2.4×. Pictures marked for detail get it even with the hand.'],
-  ['pick', 'Colour', '3', 'Reads the colour under it, from photos too. Click to copy the hex and keep it in the belt.'],
+  ['pick', 'Colour', '3', 'Reads the colour under it, from photos too. Click to copy the hex.'],
   ['measure', 'Caliper', '4', 'Hover to read the size of anything. Drag to measure a distance and an angle.'],
   ['torch', 'Torch', '5', 'Turns the lights off. Only what you point at is lit.'],
 ];

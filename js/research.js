@@ -65,7 +65,7 @@
 
   /* ---------- where international students in Germany come from ---------- */
   const TOTAL = 420000;
-  const ORIGIN = [['India', 49008, 'Asia'], ['China', 38687, 'Asia'], ['Turkey', 18084, 'Middle East'], ['Austria', 15379, 'Europe'], ['Iran', 15159, 'Middle East'],
+  const ORIGIN = [['India', 49008, 'Asia'], ['China', 38687, 'Asia'], ['Türkiye', 18084, 'Middle East'], ['Austria', 15379, 'Europe'], ['Iran', 15159, 'Middle East'],
     ['Syria', 13379, 'Middle East'], ['Russia', 10593, 'Europe'], ['Italy', 10154, 'Europe'], ['Ukraine', 9914, 'Europe'], ['Pakistan', 9873, 'Asia'],
     ['Egypt', 8060, 'Africa'], ['Morocco', 7398, 'Africa'], ['Tunisia', 6852, 'Africa'], ['Cameroon', 6789, 'Africa'], ['France', 6759, 'Europe']];
   const REGIONS = ['Asia', 'Europe', 'Middle East', 'Africa'].map(r => [r, ORIGIN.filter(o => o[2] === r).reduce((a, o) => a + o[1], 0), r, ORIGIN.filter(o => o[2] === r).map(o => o[0]).join(', ')])
